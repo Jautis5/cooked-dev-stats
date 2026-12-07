@@ -20,7 +20,8 @@ def recovery_plan(runs, health, now, policy):
     latest = ordered[0] if ordered else None
     failed = latest and latest.get('status') == 'completed' and latest.get('conclusion') not in ['success', 'skipped']
     age = now - timestamp(health.get('completedAt'))
-    if not failed and 0 <= age <= cutoff and health.get('provider') == 'GitHub Actions' and health.get('status') == 'completed':
+    completed = health.get('status') in {'completed', 'completed_with_gaps'}
+    if not failed and 0 <= age <= cutoff and health.get('provider') == 'GitHub Actions' and completed:
         return {'action': 'healthy', 'reason': 'Cloud collection is recent. Unavailable platform access is not a scheduler failure.'}
     return {'action': 'dispatch', 'reason': 'Latest collector failed.' if failed else 'No recent successful cloud collection was saved.'}
 

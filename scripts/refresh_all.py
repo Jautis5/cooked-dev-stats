@@ -54,6 +54,22 @@ def metric_health(data, observed_at):
     return out
 
 
+def include_facebook_public_counters(data, health, channel_id, observed_at):
+    """Include the later, separate Facebook public measurement in this run's coverage."""
+    account = next(a for a in data['accounts'] if a['id'] == 'facebook')
+    if account['status'] == 'unavailable':
+        account.update(status='partial', lastSuccessAt=observed_at,
+                       message='Public video view counters refreshed; other metrics and inventory can require authorization.')
+    channel_health = health.get('channels', {}).get(channel_id)
+    if not channel_health or channel_health['status'] != 'completed':
+        return
+    facebook_health = metric_health(data, health['startedAt'])['facebook']
+    channel_health['platforms']['facebook'] = facebook_health
+    channel_health['metricsUpdated'] = sum(p['metricsUpdated'] for p in channel_health['platforms'].values())
+    data['cloudCollection']['metricsUpdated']['facebook'] = facebook_health['metricsUpdated']
+    health['completedAt'] = max(health['completedAt'], observed_at, key=timestamp)
+
+
 def prefetch_youtube(root, registry, read=None):
     """Read owned public watch counters before inventory and other-platform load.
 

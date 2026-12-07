@@ -2,6 +2,7 @@ import copy, json, pathlib, subprocess, tempfile, unittest
 from unittest.mock import patch
 from snapshot_merge import merge_snapshot, validate
 from publish_refresh import publish
+from refresh_all import include_facebook_public_counters, metric_health
 
 
 def metric(value, at, source='https://example.com/video'):
@@ -12,6 +13,41 @@ def fixture():
     return {'version': 1, 'accounts': [{'id': 'youtube', 'name': 'YouTube', 'url': 'https://example.com/channel', 'status': 'partial', 'metrics': {}}],
             'videos': [{'id': 'v1', 'number': 1, 'title': 'A video', 'caption': 'A video', 'assetUrl': None, 'posts': {'youtube': {'id': 'abcdefghijk', 'url': 'https://example.com/video', 'metrics': {'views': metric(10, '2026-10-20T09:00:00Z')}}}}],
             'lastAttemptAt': '2026-10-20T09:00:00Z', 'history': []}
+
+
+class FacebookPublicCounterHealthTests(unittest.TestCase):
+    def test_later_public_counter_is_counted_without_replacing_standard_views(self):
+        started = '2026-12-07T01:52:00Z'
+        cloud_done = '2026-12-07T01:59:41Z'
+        public_counter_at = '2026-12-07T01:59:53Z'
+        account = {'id': 'facebook', 'name': 'Facebook', 'status': 'unavailable'}
+        views = metric(204, '2026-11-23T08:16:41Z')
+        data = {
+            'accounts': [account],
+            'videos': [{'posts': {'facebook': {'metrics': {'views': views}}}}],
+            'discovery': {'facebook': {'status': 'session_required', 'complete': False}},
+            'cloudCollection': {'metricsUpdated': {'facebook': 0}},
+        }
+        report = {'status': 'completed', 'platforms': metric_health(data, started), 'metricsUpdated': 0}
+        health = {'startedAt': started, 'completedAt': cloud_done, 'status': 'completed_with_gaps',
+                  'channels': {'cooked-dev': report}}
+        metrics = data['videos'][0]['posts']['facebook']['metrics']
+        metrics['facebookPublicVideoViews'] = metric(0, public_counter_at)
+
+        include_facebook_public_counters(data, health, 'cooked-dev', public_counter_at)
+
+        facebook = report['platforms']['facebook']
+        self.assertEqual(facebook['metricCoverage']['facebookPublicVideoViews']['updated'], 1)
+        self.assertEqual(facebook['viewsUpdated'], 0)
+        self.assertIs(metrics['views'], views)
+        self.assertEqual(metrics['views']['at'], '2026-11-23T08:16:41Z')
+        self.assertEqual(report['metricsUpdated'], 1)
+        self.assertEqual(data['cloudCollection']['metricsUpdated']['facebook'], 1)
+        self.assertEqual(health['completedAt'], public_counter_at)
+        self.assertEqual(health['status'], 'completed_with_gaps')
+        self.assertEqual(facebook['status'], 'partial')
+        self.assertEqual(facebook['access'], 'authorization_required')
+        self.assertFalse(facebook['inventoryComplete'])
 
 
 class MergeTests(unittest.TestCase):

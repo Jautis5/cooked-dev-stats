@@ -5,7 +5,7 @@ const vm=require('node:vm');
 const root=path.resolve(__dirname,'..','site');
 const src=fs.readFileSync(path.join(root,'app.js'),'utf8').split("window.addEventListener('hashchange'")[0];
 const location={href:'https://example.com/',hash:''};
-const api=vm.runInNewContext(src+'\n({currentId,currentView,scopeHref,collectVideoRows,filterVideoRows,coverageFor,videoCsv,issuesFor,collectorStatus,clockStatus,newestSnapshot,newestHealth,scheduleState,missingPublication,inventoryAudit,accountState,inventoryText})',{Intl,URL,Date,location});
+const api=vm.runInNewContext(src+'\n({currentId,currentView,scopeHref,collectVideoRows,filterVideoRows,coverageFor,videoCsv,issuesFor,collectorStatus,clockStatus,newestSnapshot,newestHealth,scheduleState,missingPublication,inventoryAudit,accountState,inventoryText,summary,detailMetricCell,facebookPublicViewsNote})',{Intl,URL,Date,location});
 location.hash='#channel/indian-builds/videos';
 assert.equal(api.currentId(),'indian-builds');assert.equal(api.currentView(),'videos');
 location.hash='#accounts';assert.equal(api.currentId(),'');assert.equal(api.currentView(),'accounts');
@@ -42,6 +42,16 @@ const config=JSON.parse(fs.readFileSync(path.join(root,'data/channels.json'))).c
 const libraries=config.map(c=>c.assetLibraryUrl).filter(Boolean);
 assert.equal(new Set(libraries).size,libraries.length,'Registered libraries must remain separate; unconfigured libraries are allowed');
 console.log('PASS: independent channel routes, duplicate ids, combined search, platform gaps, measured zero vs unknown, source-preserving CSV and formula-safe export.');
+
+const facebookPost=post(204,'https://www.facebook.com/reel/123');
+facebookPost.metrics.facebookPublicVideoViews={value:0,at:'2026-12-07T01:59:53Z'};
+const facebookData={accounts:[{id:'facebook'}],videos:[{posts:{facebook:facebookPost}},{posts:{facebook:{metrics:{}}}}]};
+assert.equal(api.summary(facebookData).views.value,204);
+assert.match(api.detailMetricCell('facebook',facebookPost,'views'),/>204<.*Facebook public video views.*>0</);
+assert.doesNotMatch(api.detailMetricCell('instagram',facebookPost,'views'),/Facebook public video views/);
+assert.match(api.facebookPublicViewsNote(facebookData),/Facebook public video views.*>0<.*1 \/ 2 known posts.*07 Dec 2026/);
+assert.equal(api.facebookPublicViewsNote({videos:[]}), '');
+console.log('PASS: Facebook public video counters retain exact zeros, dates, coverage and a separate display from tracked views.');
 
 const healthNow=Date.now();
 assert.equal(api.collectorStatus(null,healthNow).warning,true);

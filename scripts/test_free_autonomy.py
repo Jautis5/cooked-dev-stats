@@ -15,7 +15,13 @@ def ago(minutes): return datetime.datetime.fromtimestamp(NOW-minutes*60,datetime
 class WatchdogTests(unittest.TestCase):
     def health(self, age=5): return {'provider':'GitHub Actions','completedAt':ago(age),'status':'completed','channels':{'one':{'platforms':{'facebook':{'status':'unavailable'}}}}}
     def test_recent_partial_source_access_does_not_trigger_retry_storm(self):
-        self.assertEqual(recovery_plan([], self.health(), NOW, POLICY)['action'], 'healthy')
+        for status in ('completed', 'completed_with_gaps'):
+            with self.subTest(status=status):
+                health = {**self.health(), 'status': status}
+                self.assertEqual(recovery_plan([], health, NOW, POLICY)['action'], 'healthy')
+    def test_recent_collection_error_still_requests_recovery(self):
+        health = {**self.health(), 'status': 'completed_with_errors'}
+        self.assertEqual(recovery_plan([], health, NOW, POLICY)['action'], 'dispatch')
     def test_missing_heartbeat_requests_cloud_recovery(self):
         self.assertEqual(recovery_plan([], self.health(90), NOW, POLICY)['action'], 'dispatch')
     def test_recent_running_or_queued_job_is_not_duplicated(self):
