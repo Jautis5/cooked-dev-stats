@@ -2,6 +2,10 @@
 const $ = id => document.getElementById(id);
 const ABBR = {instagram:'IG',tiktok:'TT',youtube:'YT',x:'X',facebook:'FB'};
 const FACEBOOK_PUBLIC_VIDEO_VIEWS = 'facebookPublicVideoViews';
+const FACEBOOK_PUBLIC_VIEW_SOURCES = [
+ [FACEBOOK_PUBLIC_VIDEO_VIEWS,'Facebook public video views'],
+ ['publicGridViews','Facebook public Reels grid views']
+];
 const ICONS = {
  views:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
  likes:'<path d="M7 10h-4v11h4zm0 11h11a2 2 0 0 0 2-1.6l1.3-7A2 2 0 0 0 19.3 10H14l1-5a2.5 2.5 0 0 0-3-2L7 10Z"/>',
@@ -83,13 +87,18 @@ function metricCell(m,date=true){
 }
 function facebookPublicViewsNote(data){
  const posts=data.videos.flatMap(v=>v.posts.facebook?[v.posts.facebook]:[]);
- const views=total(posts,FACEBOOK_PUBLIC_VIDEO_VIEWS);
- return views.count?'<p class="account-note">Facebook public video views '+metricCell(views,false)+' · '+views.count+' / '+posts.length+' known posts · oldest observation '+esc(time(views.oldest))+'</p>':'';
+ return FACEBOOK_PUBLIC_VIEW_SOURCES.map(([key,label])=>{
+  const views=total(posts,key);
+  return views.count?'<p class="account-note">'+label+' '+metricCell(views,false)+' · '+views.count+' / '+posts.length+' known posts · oldest observation '+esc(time(views.oldest))+'</p>':'';
+ }).join('');
 }
 function detailMetricCell(platform,post,metric){
  const cell=metricCell(post?.metrics?.[metric]);
- const publicViews=post?.metrics?.[FACEBOOK_PUBLIC_VIDEO_VIEWS];
- return platform==='facebook'&&metric==='views'&&valid(publicViews)?cell+'<span class="tiny">Facebook public video views</span>'+metricCell(publicViews):cell;
+ if(platform!=='facebook'||metric!=='views')return cell;
+ return cell+FACEBOOK_PUBLIC_VIEW_SOURCES.map(([key,label])=>{
+  const observed=post?.metrics?.[key];
+  return valid(observed)?'<span class="tiny">'+label+'</span>'+metricCell(observed):'';
+ }).join('');
 }
 function assetLink(v){return v.assetUrl?'<a class="asset-link" href="'+safe(v.assetUrl)+'" target="_blank" rel="noopener">Original video (Drive) ↗</a>':'';}
 function changeFor(data,key){
