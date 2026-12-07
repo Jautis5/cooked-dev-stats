@@ -1,6 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const ABBR = {instagram:'IG',tiktok:'TT',youtube:'YT',x:'X',facebook:'FB'};
+const FACEBOOK_PUBLIC_VIDEO_VIEWS = 'facebookPublicVideoViews';
 const ICONS = {
  views:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
  likes:'<path d="M7 10h-4v11h4zm0 11h11a2 2 0 0 0 2-1.6l1.3-7A2 2 0 0 0 19.3 10H14l1-5a2.5 2.5 0 0 0-3-2L7 10Z"/>',
@@ -79,6 +80,16 @@ function metricTitle(m){return `${m?.approximate?'Approximately ':''}${full(m?.v
 function metricCell(m,date=true){
  if(!valid(m))return '<span class="muted">—</span>';
  return '<span class="num" tabindex="0" title="'+esc(metricTitle(m))+'">'+(m.approximate?'≈ ':'')+full(m.value)+'</span>'+(date&&(m.at||m.oldest)?'<span class="tiny">'+esc(time(m.at||m.oldest))+'</span>':'');
+}
+function facebookPublicViewsNote(data){
+ const posts=data.videos.flatMap(v=>v.posts.facebook?[v.posts.facebook]:[]);
+ const views=total(posts,FACEBOOK_PUBLIC_VIDEO_VIEWS);
+ return views.count?'<p class="account-note">Facebook public video views '+metricCell(views,false)+' · '+views.count+' / '+posts.length+' known posts · oldest observation '+esc(time(views.oldest))+'</p>':'';
+}
+function detailMetricCell(platform,post,metric){
+ const cell=metricCell(post?.metrics?.[metric]);
+ const publicViews=post?.metrics?.[FACEBOOK_PUBLIC_VIDEO_VIEWS];
+ return platform==='facebook'&&metric==='views'&&valid(publicViews)?cell+'<span class="tiny">Facebook public video views</span>'+metricCell(publicViews):cell;
 }
 function assetLink(v){return v.assetUrl?'<a class="asset-link" href="'+safe(v.assetUrl)+'" target="_blank" rel="noopener">Original video (Drive) ↗</a>':'';}
 function changeFor(data,key){
@@ -308,7 +319,11 @@ function renderCloudHealth(){
  const records=scope.map(c=>cloudHealth?.channels?.[c.id]).filter(Boolean),count=records.reduce((n,c)=>n+(c.metricsUpdated||0),0);
  const platforms=records.flatMap(c=>Object.values(c.platforms||{})),updated=platforms.filter(p=>p.metricsUpdated>0).length;
  const viewsUpdated=platforms.reduce((n,p)=>n+(p.viewsUpdated||0),0),postsKnown=platforms.reduce((n,p)=>n+(p.postsKnown||0),0);
- $('cloud-health').innerHTML='<div><span class="cloud-label">AUTONOMOUS COLLECTOR</span><strong><span class="dot '+(state.warning?'partial':'ok')+'"></span>'+esc(state.label)+'</strong><small>'+esc(time(cloudHealth?.completedAt))+'</small></div><div><span class="cloud-label">LATEST RUN</span><strong>'+full(count)+' metric observations received</strong><small>'+records.length+' of '+scope.length+' channel reports · observed again does not mean the value changed</small></div><div><span class="cloud-label">VIEWS OBSERVED THIS RUN</span><strong>'+viewsUpdated+' / '+postsKnown+' known posts</strong><small>'+updated+' / '+platforms.length+' accounts supplied any new metric · full inventory checked separately</small></div><div class="cloud-links"><a href="'+safe(cloudHealth?.runUrl||cloudConfig.runsUrl||'https://github.com/Jautis5/cooked-dev-stats/actions/workflows/refresh.yml')+'" target="_blank" rel="noopener">Run details ↗</a><a href="'+safe(cloudConfig.watchdogUrl||'https://github.com/Jautis5/cooked-dev-stats/actions/workflows/watchdog.yml')+'" target="_blank" rel="noopener">Auto-recovery ↗</a><a href="'+safe(cloudConfig.independentUrl||'https://jautis5.github.io/cooked-dev-stats/')+'" target="_blank" rel="noopener">Independent site ↗</a></div>';
+ const facebook=records.flatMap(c=>c.platforms?.facebook?[c.platforms.facebook]:[]);
+ const facebookPosts=facebook.reduce((n,p)=>n+(p.postsKnown||0),0);
+ const facebookUpdated=facebook.reduce((n,p)=>n+(p.metricCoverage?.[FACEBOOK_PUBLIC_VIDEO_VIEWS]?.updated||0),0);
+ const facebookCoverage=facebookPosts?'<small>Facebook public video views · '+facebookUpdated+' / '+facebookPosts+' known posts updated</small>':'';
+ $('cloud-health').innerHTML='<div><span class="cloud-label">AUTONOMOUS COLLECTOR</span><strong><span class="dot '+(state.warning?'partial':'ok')+'"></span>'+esc(state.label)+'</strong><small>'+esc(time(cloudHealth?.completedAt))+'</small></div><div><span class="cloud-label">LATEST RUN</span><strong>'+full(count)+' metric observations received</strong><small>'+records.length+' of '+scope.length+' channel reports · observed again does not mean the value changed</small></div><div><span class="cloud-label">VIEWS OBSERVED THIS RUN</span><strong>'+viewsUpdated+' / '+postsKnown+' known posts</strong><small>'+updated+' / '+platforms.length+' accounts supplied any new metric · full inventory checked separately</small>'+facebookCoverage+'</div><div class="cloud-links"><a href="'+safe(cloudHealth?.runUrl||cloudConfig.runsUrl||'https://github.com/Jautis5/cooked-dev-stats/actions/workflows/refresh.yml')+'" target="_blank" rel="noopener">Run details ↗</a><a href="'+safe(cloudConfig.watchdogUrl||'https://github.com/Jautis5/cooked-dev-stats/actions/workflows/watchdog.yml')+'" target="_blank" rel="noopener">Auto-recovery ↗</a><a href="'+safe(cloudConfig.independentUrl||'https://jautis5.github.io/cooked-dev-stats/')+'" target="_blank" rel="noopener">Independent site ↗</a></div>';
 }
 function clockStatus(runs,now=Date.now()){
  if(!Array.isArray(runs))return {label:'Checking the next cloud update…',warning:true};
@@ -553,14 +568,15 @@ function renderAccounts(){
   const entry=entries.get(c.id),d=entry?.data;
   return '<article class="account-group"><div class="account-group-head"><img src="'+safe(c.logo)+'" alt=""><div><h3>'+esc(c.name)+'</h3><p>'+esc(time(checkedAt(d)))+' · feed check</p></div><a href="'+scopeHref(c.id)+'">Overview ↗</a></div>'+(d?d.accounts.map(a=>{
    const s=platformSummary(d,a),state=accountState(d,a);
-   return '<div class="account-row"><div class="account-row-top"><div><a class="account-name" href="'+safe(a.url)+'" target="_blank" rel="noopener">'+esc(a.name)+' ↗</a><p class="account-handle">'+esc(accountHandle(a))+'</p></div><span class="status-badge '+(state.warning?'warning':'')+'"><span class="dot '+(state.warning?'partial':'ok')+'"></span>'+esc(state.label)+'</span></div><div class="account-metrics"><div><strong>'+metricCell(a.metrics?.followers,false)+'</strong><small>Followers</small></div><div><strong>'+metricCell(s.views,false)+'</strong><small>Tracked views</small></div><div><strong>'+s.postCount+'</strong><small>Confirmed video posts</small></div></div><p class="account-check">Source check: '+esc(time(a.lastAttemptAt))+' · followers observed: '+esc(time(a.metrics?.followers?.at))+' · oldest views: '+esc(time(s.views.oldest))+'</p><p class="account-note">'+esc(inventoryText(d,a))+'</p><p class="account-note">'+esc(statusText(a))+'</p></div>';
+   const publicFacebookViews=a.id==='facebook'?facebookPublicViewsNote(d):'';
+   return '<div class="account-row"><div class="account-row-top"><div><a class="account-name" href="'+safe(a.url)+'" target="_blank" rel="noopener">'+esc(a.name)+' ↗</a><p class="account-handle">'+esc(accountHandle(a))+'</p></div><span class="status-badge '+(state.warning?'warning':'')+'"><span class="dot '+(state.warning?'partial':'ok')+'"></span>'+esc(state.label)+'</span></div><div class="account-metrics"><div><strong>'+metricCell(a.metrics?.followers,false)+'</strong><small>Followers</small></div><div><strong>'+metricCell(s.views,false)+'</strong><small>Tracked views</small></div><div><strong>'+s.postCount+'</strong><small>Confirmed video posts</small></div></div><p class="account-check">Source check: '+esc(time(a.lastAttemptAt))+' · followers observed: '+esc(time(a.metrics?.followers?.at))+' · oldest views: '+esc(time(s.views.oldest))+'</p>'+publicFacebookViews+'<p class="account-note">'+esc(inventoryText(d,a))+'</p><p class="account-note">'+esc(statusText(a))+'</p></div>';
   }).join(''):'<p class="empty">Source unavailable. No values are assumed.</p>')+(d?.tracking?.note?'<p class="account-scope-note">'+esc(d.tracking.note)+'</p>':'')+'<div class="account-resources">'+(c.assetLibraryUrl?'<a href="'+safe(c.assetLibraryUrl)+'" target="_blank" rel="noopener">Video library ↗</a>':'')+(c.sheetUrl?'<a href="'+safe(c.sheetUrl)+'" target="_blank" rel="noopener">Channel Sheet ↗</a>':'')+'<a href="'+safe(c.dataUrl)+'" target="_blank" rel="noopener">Source data ↗</a></div></article>';
  }).join('');
 }
 function detail(channelId,id){
  const c=channels.find(x=>x.id===channelId),data=entries.get(channelId)?.data,v=data?.videos.find(v=>v.id===id);if(!v)return;
  $('detail-channel').textContent=c.name;$('detail-title').textContent=videoTitle(v);$('detail-caption').textContent='';$('detail-caption').hidden=true;$('detail-original').innerHTML=assetLink(v);
- $('detail-rows').innerHTML=data.accounts.map(a=>{const p=v.posts[a.id];return '<tr><td>'+(p?.url?'<a href="'+safe(p.url)+'" target="_blank" rel="noopener">'+esc(a.name)+' ↗</a><span class="tiny">Confirmed publication</span>':esc(a.name)+'<span class="tiny">Publication not confirmed</span>')+'</td>'+['views','likes','comments','shares'].map(k=>'<td class="number">'+metricCell(p?.metrics?.[k],true)+'</td>').join('')+'</tr>';}).join('');
+ $('detail-rows').innerHTML=data.accounts.map(a=>{const p=v.posts[a.id];return '<tr><td>'+(p?.url?'<a href="'+safe(p.url)+'" target="_blank" rel="noopener">'+esc(a.name)+' ↗</a><span class="tiny">Confirmed publication</span>':esc(a.name)+'<span class="tiny">Publication not confirmed</span>')+'</td>'+['views','likes','comments','shares'].map(k=>'<td class="number">'+detailMetricCell(a.id,p,k)+'</td>').join('')+'</tr>';}).join('');
  $('detail').showModal();
 }
 function csvCell(value){
