@@ -143,19 +143,25 @@ jobs:
         continue-on-error: true
         run: |
           python - <<'PY'
-          import concurrent.futures, datetime, json, math, pathlib, sys
+          import concurrent.futures, datetime, json, os, pathlib, sys
           from urllib.parse import urlsplit, parse_qs
           import yt_dlp
           sys.path.insert(0, 'scripts')
           from collect_channels import record
+          from refresh_all import include_facebook_public_counters, write_json
           root = pathlib.Path.cwd()
+          health_path = root/'data/health.json'
+          health = json.loads(health_path.read_text()) if health_path.exists() else {}
+          if health.get('runUrl') != f'https://github.com/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{os.environ["GITHUB_RUN_ID"]}':
+              health = {}
           def verified(info, post_id, owner):
               n = info.get('view_count')
-              return str(info.get('id')) == str(post_id) and str(info.get('uploader_id')) == str(owner) and isinstance(n, (int, float)) and not isinstance(n, bool) and math.isfinite(n) and n >= 0
+              return str(info.get('id')) == str(post_id) and str(info.get('uploader_id')) == str(owner) and type(n) is int and n >= 0
           assert verified({'id':'1','uploader_id':'2','view_count':0},'1','2')
           assert not verified({'id':'1','uploader_id':'3','view_count':10},'1','2')
           assert not verified({'id':'3','uploader_id':'2','view_count':10},'1','2')
           assert not verified({'id':'1','uploader_id':'2','view_count':None},'1','2')
+          assert not verified({'id':'1','uploader_id':'2','view_count':1.5},'1','2')
           def read(job):
               post, owner = job
               try:
@@ -177,15 +183,18 @@ jobs:
               if not owner:
                   continue
               posts = [v['posts']['facebook'] for v in data['videos'] if 'facebook' in v.get('posts', {})]
-              updated = 0
+              updated_at = []
               with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
                   for post, metric in pool.map(read, [(p, owner) for p in posts]):
                       if metric is not None:
                           post.setdefault('metrics', {})['facebookPublicVideoViews'] = metric
-                          updated += 1
-              if updated:
+                          updated_at.append(metric['at'])
+              if updated_at:
+                  include_facebook_public_counters(data, health, channel['id'], max(updated_at))
                   record(data, path.parent)
-              print(json.dumps(dict(channelId=channel['id'], knownPosts=len(posts), publicCountersUpdated=updated, inventoryComplete=False)))
+              print(json.dumps(dict(channelId=channel['id'], knownPosts=len(posts), publicCountersUpdated=len(updated_at), inventoryComplete=False)))
+          if health:
+              write_json(health_path, health)
           PY
       - name: Validate and publish with conflict recovery
         run: python scripts/publish_refresh.py
