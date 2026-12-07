@@ -45,13 +45,17 @@ console.log('PASS: independent channel routes, duplicate ids, combined search, p
 
 const facebookPost=post(204,'https://www.facebook.com/reel/123');
 facebookPost.metrics.facebookPublicVideoViews={value:0,at:'2026-12-07T01:59:53Z'};
+facebookPost.metrics.publicGridViews={value:1500,approximate:true,at:'2026-12-07T10:29:02Z'};
 const facebookData={accounts:[{id:'facebook'}],videos:[{posts:{facebook:facebookPost}},{posts:{facebook:{metrics:{}}}}]};
 assert.equal(api.summary(facebookData).views.value,204);
-assert.match(api.detailMetricCell('facebook',facebookPost,'views'),/>204<.*Facebook public video views.*>0</);
-assert.doesNotMatch(api.detailMetricCell('instagram',facebookPost,'views'),/Facebook public video views/);
+const detail=api.detailMetricCell('facebook',facebookPost,'views');
+assert.match(detail,/>204<.*Facebook public video views.*>0<.*Facebook public Reels grid views.*≈ 1,500<.*12:29 Vilnius/);
+assert.doesNotMatch(api.detailMetricCell('instagram',facebookPost,'views'),/Facebook public/);
+assert.match(api.detailMetricCell('facebook',{metrics:{publicGridViews:facebookPost.metrics.publicGridViews}},'views'),/Facebook public Reels grid views.*≈ 1,500</);
 assert.match(api.facebookPublicViewsNote(facebookData),/Facebook public video views.*>0<.*1 \/ 2 known posts.*07 Dec 2026/);
+assert.match(api.facebookPublicViewsNote(facebookData),/Facebook public Reels grid views.*≈ 1,500<.*1 \/ 2 known posts.*12:29 Vilnius/);
 assert.equal(api.facebookPublicViewsNote({videos:[]}), '');
-console.log('PASS: Facebook public video counters retain exact zeros, dates, coverage and a separate display from tracked views.');
+console.log('PASS: Facebook video and Reels grid counters retain exact zeros, approximate values, dates and separate display from tracked views.');
 
 const healthNow=Date.now();
 assert.equal(api.collectorStatus(null,healthNow).warning,true);
