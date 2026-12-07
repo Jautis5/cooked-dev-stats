@@ -8,8 +8,8 @@
     "intervalMinutes": 15,
     "cron": "7-59/15 * * * *"
   },
-  "generatedAt": "2026-12-07T09:58:50.347834+00:00",
-  "lastAttemptAt": "2026-12-07T09:58:50.347834+00:00",
+  "generatedAt": "2026-12-07T10:29:02.385Z",
+  "lastAttemptAt": "2026-12-07T10:29:02.385Z",
   "accounts": [
     {
       "id": "instagram",
@@ -18,9 +18,13 @@
       "url": "https://www.instagram.com/cooked_dev/",
       "metrics": {
         "followers": {
-          "value": 3858,
-          "at": "2026-11-23T08:16:41Z",
-          "source": "https://www.instagram.com/cooked_dev/"
+          "value": 4348,
+          "at": "2026-12-07T10:15:47.723Z",
+          "source": "https://www.instagram.com/cooked_dev/",
+          "evidenceUrl": "https://www.instagram.com/cooked_dev/",
+          "method": "public_visible_instagram_profile",
+          "approximate": false,
+          "displayValue": "4,348"
         },
         "publishedCount": {
           "value": 77,
@@ -42,7 +46,7 @@
       },
       "status": "partial",
       "lastAttemptAt": "2026-12-07T09:58:50.347834+00:00",
-      "lastSuccessAt": "2026-12-07T09:58:50.347834+00:00",
+      "lastSuccessAt": "2026-12-07T10:15:47.723Z",
       "message": "Atnaujinta 77/77 įrašų. Atskirų rodiklių patikros laikas gali skirtis.",
       "browserObservedAt": "2026-10-20T09:21:18.311000+00:00"
     },
@@ -208,9 +212,13 @@
       "url": "https://www.facebook.com/profile.php?id=61595564490107",
       "metrics": {
         "followers": {
-          "value": 187,
-          "at": "2026-11-23T08:16:41Z",
-          "source": "https://www.facebook.com/profile.php?id=61595564490107"
+          "value": 186,
+          "at": "2026-12-07T10:29:02.385Z",
+          "source": "https://www.facebook.com/profile.php?id=61595564490107",
+          "evidenceUrl": "https://www.facebook.com/profile.php?id=61595564490107&sk=reels_tab",
+          "method": "public_visible_facebook_page",
+          "approximate": false,
+          "displayValue": "186"
         },
         "publishedCount": {
           "value": 7,
@@ -237,7 +245,7 @@
       },
       "status": "unavailable",
       "lastAttemptAt": "2026-12-07T09:58:50.347834+00:00",
-      "lastSuccessAt": "2026-11-20T11:22:19.822Z",
+      "lastSuccessAt": "2026-12-07T10:29:02.385Z",
       "message": "Automatinė vieša statistika nepasiekiama. Palikti paskutiniai patikrinti duomenys.",
       "browserObservedAt": "2026-10-20T09:21:39.659000+00:00"
     }
@@ -4488,12 +4496,13 @@
               "source": "https://www.facebook.com/reel/1881367816191083/"
             },
             "publicGridViews": {
-              "value": 47,
-              "at": "2026-11-10T10:17:37.690Z",
+              "value": 54,
+              "at": "2026-12-07T10:29:02.385Z",
               "source": "https://www.facebook.com/reel/1881367816191083/",
-              "method": "browser_bulk",
+              "evidenceUrl": "https://www.facebook.com/profile.php?id=61595564490107&sk=reels_tab",
+              "method": "public_visible_facebook_reels_grid",
               "approximate": false,
-              "displayValue": "47",
+              "displayValue": "54",
               "definition": "Facebook public Reels grid view counter; distinct from Content Library Views and facebookPublicVideoViews"
             },
             "comments": {
@@ -5467,12 +5476,13 @@
               "source": "https://www.facebook.com/reel/1142246968326237/"
             },
             "publicGridViews": {
-              "value": 29,
-              "at": "2026-11-10T10:17:37.690Z",
+              "value": 32,
+              "at": "2026-12-07T10:29:02.385Z",
               "source": "https://www.facebook.com/reel/1142246968326237/",
-              "method": "browser_bulk",
+              "evidenceUrl": "https://www.facebook.com/profile.php?id=61595564490107&sk=reels_tab",
+              "method": "public_visible_facebook_reels_grid",
               "approximate": false,
-              "displayValue": "29",
+              "displayValue": "32",
               "definition": "Facebook public Reels grid view counter; distinct from Content Library Views and facebookPublicVideoViews"
             },
             "comments": {
@@ -5538,12 +5548,13 @@
               "source": "https://www.facebook.com/reel/3289585791431064/"
             },
             "publicGridViews": {
-              "value": 39,
-              "at": "2026-11-10T10:17:37.690Z",
+              "value": 44,
+              "at": "2026-12-07T10:29:02.385Z",
               "source": "https://www.facebook.com/reel/3289585791431064/",
-              "method": "browser_bulk",
+              "evidenceUrl": "https://www.facebook.com/profile.php?id=61595564490107&sk=reels_tab",
+              "method": "public_visible_facebook_reels_grid",
               "approximate": false,
-              "displayValue": "39",
+              "displayValue": "44",
               "definition": "Facebook public Reels grid view counter; distinct from Content Library Views and facebookPublicVideoViews"
             },
             "comments": {
@@ -6435,11 +6446,13 @@
           "url": "https://instagram.com/cooked_dev/reel/DfFSwGNIyrU/",
           "metrics": {
             "views": {
-              "value": 228000,
-              "approximate": true,
-              "at": "2026-11-23T08:12:29Z",
+              "value": 230000,
+              "at": "2026-12-07T10:15:47.723Z",
               "source": "https://instagram.com/cooked_dev/reel/DfFSwGNIyrU/",
-              "displayValue": "228k"
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": true,
+              "displayValue": "230k"
             },
             "likes": {
               "value": 5720,
@@ -7258,11 +7271,13 @@
           "url": "https://www.instagram.com/cooked_dev/reel/DfKQKhfIXcB/",
           "metrics": {
             "views": {
-              "value": 404000,
-              "approximate": true,
-              "at": "2026-11-23T08:12:29Z",
+              "value": 496000,
+              "at": "2026-12-07T10:15:47.723Z",
               "source": "https://www.instagram.com/cooked_dev/reel/DfKQKhfIXcB/",
-              "displayValue": "404k"
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": true,
+              "displayValue": "496k"
             },
             "likes": {
               "value": 17970,
@@ -7610,12 +7625,13 @@
               "extractorVersion": "2026.10.26"
             },
             "publicGridViews": {
-              "value": 315,
-              "at": "2026-11-10T10:17:37.690Z",
+              "value": 334,
+              "at": "2026-12-07T10:29:02.385Z",
               "source": "https://www.facebook.com/reel/29547357861514590/",
-              "method": "browser_bulk",
+              "evidenceUrl": "https://www.facebook.com/profile.php?id=61595564490107&sk=reels_tab",
+              "method": "public_visible_facebook_reels_grid",
               "approximate": false,
-              "displayValue": "315",
+              "displayValue": "334",
               "definition": "Facebook public Reels grid view counter; distinct from Content Library Views and facebookPublicVideoViews"
             },
             "comments": {
@@ -7686,10 +7702,13 @@
             },
             "publicGridViews": {
               "value": 1500,
-              "approximate": true,
-              "at": "2026-11-23T08:16:41Z",
+              "at": "2026-12-07T10:29:02.385Z",
               "source": "https://www.facebook.com/reel/3135775253294557/",
-              "displayValue": "1,5 tūkst."
+              "evidenceUrl": "https://www.facebook.com/profile.php?id=61595564490107&sk=reels_tab",
+              "method": "public_visible_facebook_reels_grid",
+              "approximate": true,
+              "displayValue": "1.5K",
+              "definition": "Facebook public Reels grid view counter; distinct from Content Library Views and facebookPublicVideoViews"
             },
             "comments": {
               "value": 0,
@@ -7759,10 +7778,13 @@
             },
             "publicGridViews": {
               "value": 67000,
-              "approximate": true,
-              "at": "2026-11-23T08:16:41Z",
+              "at": "2026-12-07T10:29:02.385Z",
               "source": "https://www.facebook.com/reel/2170933640452458/",
-              "displayValue": "67 tūkst."
+              "evidenceUrl": "https://www.facebook.com/profile.php?id=61595564490107&sk=reels_tab",
+              "method": "public_visible_facebook_reels_grid",
+              "approximate": true,
+              "displayValue": "67K",
+              "definition": "Facebook public Reels grid view counter; distinct from Content Library Views and facebookPublicVideoViews"
             },
             "comments": {
               "value": 2,
@@ -7832,10 +7854,13 @@
             },
             "publicGridViews": {
               "value": 1300,
-              "approximate": true,
-              "at": "2026-11-23T08:16:41Z",
+              "at": "2026-12-07T10:29:02.385Z",
               "source": "https://www.facebook.com/reel/4578538035794270/",
-              "displayValue": "1,3 tūkst."
+              "evidenceUrl": "https://www.facebook.com/profile.php?id=61595564490107&sk=reels_tab",
+              "method": "public_visible_facebook_reels_grid",
+              "approximate": true,
+              "displayValue": "1.3K",
+              "definition": "Facebook public Reels grid view counter; distinct from Content Library Views and facebookPublicVideoViews"
             },
             "comments": {
               "value": 0,
@@ -7901,12 +7926,13 @@
               "extractorVersion": "2026.10.26"
             },
             "publicGridViews": {
-              "value": 466,
-              "at": "2026-11-10T10:17:37.690Z",
+              "value": 470,
+              "at": "2026-12-07T10:29:02.385Z",
               "source": "https://www.facebook.com/reel/1116608791070673/",
-              "method": "browser_bulk",
+              "evidenceUrl": "https://www.facebook.com/profile.php?id=61595564490107&sk=reels_tab",
+              "method": "public_visible_facebook_reels_grid",
               "approximate": false,
-              "displayValue": "466",
+              "displayValue": "470",
               "definition": "Facebook public Reels grid view counter; distinct from Content Library Views and facebookPublicVideoViews"
             },
             "comments": {
@@ -7965,12 +7991,13 @@
               "extractorVersion": "2026.10.26"
             },
             "publicGridViews": {
-              "value": 633,
-              "at": "2026-11-10T10:17:37.690Z",
+              "value": 637,
+              "at": "2026-12-07T10:29:02.385Z",
               "source": "https://www.facebook.com/reel/1474420914564861/",
-              "method": "browser_bulk",
+              "evidenceUrl": "https://www.facebook.com/profile.php?id=61595564490107&sk=reels_tab",
+              "method": "public_visible_facebook_reels_grid",
               "approximate": false,
-              "displayValue": "633",
+              "displayValue": "637",
               "definition": "Facebook public Reels grid view counter; distinct from Content Library Views and facebookPublicVideoViews"
             },
             "comments": {
@@ -8037,12 +8064,13 @@
               "extractorVersion": "2026.10.26"
             },
             "publicGridViews": {
-              "value": 469,
-              "at": "2026-11-10T10:17:37.690Z",
+              "value": 474,
+              "at": "2026-12-07T10:29:02.385Z",
               "source": "https://www.facebook.com/reel/1001674752187349/",
-              "method": "browser_bulk",
+              "evidenceUrl": "https://www.facebook.com/profile.php?id=61595564490107&sk=reels_tab",
+              "method": "public_visible_facebook_reels_grid",
               "approximate": false,
-              "displayValue": "469",
+              "displayValue": "474",
               "definition": "Facebook public Reels grid view counter; distinct from Content Library Views and facebookPublicVideoViews"
             },
             "comments": {
@@ -11355,9 +11383,13 @@
           "url": "https://www.instagram.com/cooked_dev/reel/DgDG4AoR2iR/",
           "metrics": {
             "views": {
-              "value": 2391,
-              "at": "2026-11-23T08:12:54Z",
-              "source": "https://www.instagram.com/cooked_dev/reel/DgDG4AoR2iR/"
+              "value": 2849,
+              "at": "2026-12-07T10:15:47.723Z",
+              "source": "https://www.instagram.com/cooked_dev/reel/DgDG4AoR2iR/",
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": false,
+              "displayValue": "2,849"
             },
             "comments": {
               "value": 33,
@@ -11401,9 +11433,13 @@
           "url": "https://www.instagram.com/cooked_dev/reel/DgDdqboRuAU/",
           "metrics": {
             "views": {
-              "value": 2219,
-              "at": "2026-11-23T08:12:29Z",
-              "source": "https://www.instagram.com/cooked_dev/reel/DgDdqboRuAU/"
+              "value": 2593,
+              "at": "2026-12-07T10:15:47.723Z",
+              "source": "https://www.instagram.com/cooked_dev/reel/DgDdqboRuAU/",
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": false,
+              "displayValue": "2,593"
             },
             "comments": {
               "value": 24,
@@ -11459,9 +11495,13 @@
           "url": "https://www.instagram.com/cooked_dev/reel/DgAw6L-xcdc/",
           "metrics": {
             "views": {
-              "value": 2331,
-              "at": "2026-11-23T08:12:54Z",
-              "source": "https://www.instagram.com/cooked_dev/reel/DgAw6L-xcdc/"
+              "value": 2509,
+              "at": "2026-12-07T10:15:47.723Z",
+              "source": "https://www.instagram.com/cooked_dev/reel/DgAw6L-xcdc/",
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": false,
+              "displayValue": "2,509"
             },
             "comments": {
               "value": 18,
@@ -12149,16 +12189,401 @@
           }
         }
       }
+    },
+    {
+      "id": "instagram-DgFtiuhoo1_",
+      "title": "Comment \"FIND\" and I'll send you the GitHub + free setup guide 🔥\n\n#claudecode #claudeskills #ai #aitools #vibe",
+      "caption": "Comment \"FIND\" and I'll send you the GitHub + free setup guide 🔥\n\n#claudecode #claudeskills #ai #aitools #vibecoding",
+      "publishedAt": "2026-11-23T15:34:16+00:00",
+      "posts": {
+        "instagram": {
+          "id": "DgFtiuhoo1_",
+          "url": "https://www.instagram.com/cooked_dev/reel/DgFtiuhoo1_/",
+          "metrics": {
+            "views": {
+              "value": 1914,
+              "at": "2026-12-07T10:15:47.723Z",
+              "source": "https://www.instagram.com/cooked_dev/reel/DgFtiuhoo1_/",
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": false,
+              "displayValue": "1,914"
+            }
+          },
+          "publicationVerifiedAt": "2026-12-07T10:30:46.327803+00:00",
+          "verificationEvidence": "Public Reel metadata independently verified the exact shortcode, owner handle, caption and publication date."
+        }
+      },
+      "assetUrl": null,
+      "thumbnail": null,
+      "number": 172
+    },
+    {
+      "id": "instagram-DgH5dkOxR38",
+      "title": "Claude, why did you delete Apple's reviewer account? \n\n#Claude #ClaudeCode #VibeCoding #ClaudeSkills #AppStore",
+      "caption": "Claude, why did you delete Apple's reviewer account? \n\n#Claude #ClaudeCode #VibeCoding #ClaudeSkills #AppStore",
+      "publishedAt": "2026-11-24T11:56:57+00:00",
+      "posts": {
+        "instagram": {
+          "id": "DgH5dkOxR38",
+          "url": "https://www.instagram.com/cooked_dev/reel/DgH5dkOxR38/",
+          "metrics": {
+            "views": {
+              "value": 3148,
+              "at": "2026-12-07T10:15:47.723Z",
+              "source": "https://www.instagram.com/cooked_dev/reel/DgH5dkOxR38/",
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": false,
+              "displayValue": "3,148"
+            }
+          },
+          "publicationVerifiedAt": "2026-12-07T10:30:41.118679+00:00",
+          "verificationEvidence": "Public Reel metadata independently verified the exact shortcode, owner handle, caption and publication date."
+        }
+      },
+      "assetUrl": null,
+      "thumbnail": null,
+      "number": 173
+    },
+    {
+      "id": "instagram-DgMpxlKxB7C",
+      "title": "Comment \"SKILLS\" and I'll send you all 5 GitHubs + free setup guide 🔥\n\n#claudecode #claudeskills #ai #aitools ",
+      "caption": "Comment \"SKILLS\" and I'll send you all 5 GitHubs + free setup guide 🔥\n\n#claudecode #claudeskills #ai #aitools #vibecoding",
+      "publishedAt": "2026-11-26T08:16:29+00:00",
+      "posts": {
+        "instagram": {
+          "id": "DgMpxlKxB7C",
+          "url": "https://www.instagram.com/cooked_dev/reel/DgMpxlKxB7C/",
+          "metrics": {
+            "views": {
+              "value": 2455,
+              "at": "2026-12-07T10:15:47.723Z",
+              "source": "https://www.instagram.com/cooked_dev/reel/DgMpxlKxB7C/",
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": false,
+              "displayValue": "2,455"
+            }
+          },
+          "publicationVerifiedAt": "2026-12-07T10:30:41.256435+00:00",
+          "verificationEvidence": "Public Reel metadata independently verified the exact shortcode, owner handle, caption and publication date."
+        }
+      },
+      "assetUrl": null,
+      "thumbnail": null,
+      "number": 174
+    },
+    {
+      "id": "instagram-DgNk-_dROiA",
+      "title": "Comment \"TRAP\" and I'll send you the GitHub + free setup guide 🔥\n\n#claudecode #ai #vibecoding #aisecurity #cod",
+      "caption": "Comment \"TRAP\" and I'll send you the GitHub + free setup guide 🔥\n\n#claudecode #ai #vibecoding #aisecurity #coding",
+      "publishedAt": "2026-11-26T16:53:09+00:00",
+      "posts": {
+        "instagram": {
+          "id": "DgNk-_dROiA",
+          "url": "https://www.instagram.com/cooked_dev/reel/DgNk-_dROiA/",
+          "metrics": {
+            "views": {
+              "value": 2228,
+              "at": "2026-12-07T10:15:47.723Z",
+              "source": "https://www.instagram.com/cooked_dev/reel/DgNk-_dROiA/",
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": false,
+              "displayValue": "2,228"
+            }
+          },
+          "publicationVerifiedAt": "2026-12-07T10:30:41.154807+00:00",
+          "verificationEvidence": "Public Reel metadata independently verified the exact shortcode, owner handle, caption and publication date."
+        }
+      },
+      "assetUrl": null,
+      "thumbnail": null,
+      "number": 175
+    },
+    {
+      "id": "instagram-DgP-IZqIwjt",
+      "title": "Comment \"GUIDE\" and I'll send you the free God Mode setup guide 🔥\n\n#claudecode #claude #aiagents #aitools #vib",
+      "caption": "Comment \"GUIDE\" and I'll send you the free God Mode setup guide 🔥\n\n#claudecode #claude #aiagents #aitools #vibecoding",
+      "publishedAt": "2026-11-27T15:11:32+00:00",
+      "posts": {
+        "instagram": {
+          "id": "DgP-IZqIwjt",
+          "url": "https://www.instagram.com/cooked_dev/reel/DgP-IZqIwjt/",
+          "metrics": {
+            "views": {
+              "value": 2854,
+              "at": "2026-12-07T10:15:47.723Z",
+              "source": "https://www.instagram.com/cooked_dev/reel/DgP-IZqIwjt/",
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": false,
+              "displayValue": "2,854"
+            }
+          },
+          "publicationVerifiedAt": "2026-12-07T10:30:35.576747+00:00",
+          "verificationEvidence": "Public Reel metadata independently verified the exact shortcode, owner handle, caption and publication date."
+        }
+      },
+      "assetUrl": null,
+      "thumbnail": null,
+      "number": 176
+    },
+    {
+      "id": "instagram-DgVVQHNRgsK",
+      "title": "Claude, why do I keep hitting my limit so fast? \n\n#Claude #ClaudeCode #VibeCoding #ClaudeSkills #AILimits",
+      "caption": "Claude, why do I keep hitting my limit so fast? \n\n#Claude #ClaudeCode #VibeCoding #ClaudeSkills #AILimits",
+      "publishedAt": "2026-11-29T17:09:57+00:00",
+      "posts": {
+        "instagram": {
+          "id": "DgVVQHNRgsK",
+          "url": "https://www.instagram.com/cooked_dev/reel/DgVVQHNRgsK/",
+          "metrics": {
+            "views": {
+              "value": 2270,
+              "at": "2026-12-07T10:15:47.723Z",
+              "source": "https://www.instagram.com/cooked_dev/reel/DgVVQHNRgsK/",
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": false,
+              "displayValue": "2,270"
+            }
+          },
+          "publicationVerifiedAt": "2026-12-07T10:30:35.456206+00:00",
+          "verificationEvidence": "Public Reel metadata independently verified the exact shortcode, owner handle, caption and publication date."
+        }
+      },
+      "assetUrl": null,
+      "thumbnail": null,
+      "number": 177
+    },
+    {
+      "id": "instagram-DgXyPu6IYw-",
+      "title": "Comment \"ADVENT\" and I'll send you the link 🎄 (or grab it from my bio)\n\n#vibecoding #claudecode #adventcalenda",
+      "caption": "Comment \"ADVENT\" and I'll send you the link 🎄 (or grab it from my bio)\n\n#vibecoding #claudecode #adventcalendar #christmas #coding",
+      "publishedAt": "2026-11-30T16:03:58+00:00",
+      "posts": {
+        "instagram": {
+          "id": "DgXyPu6IYw-",
+          "url": "https://www.instagram.com/cooked_dev/reel/DgXyPu6IYw-/",
+          "metrics": {
+            "views": {
+              "value": 1023,
+              "at": "2026-12-07T10:15:47.723Z",
+              "source": "https://www.instagram.com/cooked_dev/reel/DgXyPu6IYw-/",
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": false,
+              "displayValue": "1,023"
+            }
+          },
+          "publicationVerifiedAt": "2026-12-07T10:30:35.420975+00:00",
+          "verificationEvidence": "Public Reel metadata independently verified the exact shortcode, owner handle, caption and publication date."
+        }
+      },
+      "assetUrl": null,
+      "thumbnail": null,
+      "number": 178
+    },
+    {
+      "id": "instagram-DgaUA_fo_Fm",
+      "title": "Claude, why am I hiring a team when 230 AI employees are free on GitHub? \n\n#Claude #ClaudeCode #VibeCoding #Cl",
+      "caption": "Claude, why am I hiring a team when 230 AI employees are free on GitHub? \n\n#Claude #ClaudeCode #VibeCoding #ClaudeSkills #AIAgents",
+      "publishedAt": "2026-12-01T15:35:31+00:00",
+      "posts": {
+        "instagram": {
+          "id": "DgaUA_fo_Fm",
+          "url": "https://www.instagram.com/cooked_dev/reel/DgaUA_fo_Fm/",
+          "metrics": {
+            "views": {
+              "value": 2019,
+              "at": "2026-12-07T10:15:47.723Z",
+              "source": "https://www.instagram.com/cooked_dev/reel/DgaUA_fo_Fm/",
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": false,
+              "displayValue": "2,019"
+            }
+          },
+          "publicationVerifiedAt": "2026-12-07T10:30:33.358638+00:00",
+          "verificationEvidence": "Public Reel metadata independently verified the exact shortcode, owner handle, caption and publication date."
+        }
+      },
+      "assetUrl": null,
+      "thumbnail": null,
+      "number": 179
+    },
+    {
+      "id": "instagram-DgcSDmbR92o",
+      "title": "Comment \"REELS\" and I'll send you the free setup guide 🔥\n\n#claudecode #ai #contentcreator #aitools #instagramr",
+      "caption": "Comment \"REELS\" and I'll send you the free setup guide 🔥\n\n#claudecode #ai #contentcreator #aitools #instagramreels",
+      "publishedAt": "2026-12-02T09:56:47+00:00",
+      "posts": {
+        "instagram": {
+          "id": "DgcSDmbR92o",
+          "url": "https://www.instagram.com/cooked_dev/reel/DgcSDmbR92o/",
+          "metrics": {
+            "views": {
+              "value": 2132,
+              "at": "2026-12-07T10:15:47.723Z",
+              "source": "https://www.instagram.com/cooked_dev/reel/DgcSDmbR92o/",
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": false,
+              "displayValue": "2,132"
+            }
+          },
+          "publicationVerifiedAt": "2026-12-07T10:30:33.529392+00:00",
+          "verificationEvidence": "Public Reel metadata independently verified the exact shortcode, owner handle, caption and publication date."
+        }
+      },
+      "assetUrl": null,
+      "thumbnail": null,
+      "number": 180
+    },
+    {
+      "id": "instagram-DgcyGM1okJU",
+      "title": "Comment \"CLAUDE\" and I'll send you the exact prompt + free setup guide\n\n#claudecode #ai #vibecoding #aitools #",
+      "caption": "Comment \"CLAUDE\" and I'll send you the exact prompt + free setup guide\n\n#claudecode #ai #vibecoding #aitools #aiagents",
+      "publishedAt": "2026-12-02T14:36:45+00:00",
+      "posts": {
+        "instagram": {
+          "id": "DgcyGM1okJU",
+          "url": "https://www.instagram.com/cooked_dev/reel/DgcyGM1okJU/",
+          "metrics": {
+            "views": {
+              "value": 3168,
+              "at": "2026-12-07T10:15:47.723Z",
+              "source": "https://www.instagram.com/cooked_dev/reel/DgcyGM1okJU/",
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": false,
+              "displayValue": "3,168"
+            }
+          },
+          "publicationVerifiedAt": "2026-12-07T10:30:33.444828+00:00",
+          "verificationEvidence": "Public Reel metadata independently verified the exact shortcode, owner handle, caption and publication date."
+        }
+      },
+      "assetUrl": null,
+      "thumbnail": null,
+      "number": 181
+    },
+    {
+      "id": "instagram-DgfsR_shSV9",
+      "title": "Claude, why did you wait all night to ask me about the spinner?\n\n #Claude #ClaudeCode #VibeCoding #ClaudeSkill",
+      "caption": "Claude, why did you wait all night to ask me about the spinner?\n\n #Claude #ClaudeCode #VibeCoding #ClaudeSkills #LoadingSpinner",
+      "publishedAt": "2026-12-03T17:43:20+00:00",
+      "posts": {
+        "instagram": {
+          "id": "DgfsR_shSV9",
+          "url": "https://www.instagram.com/cooked_dev/reel/DgfsR_shSV9/",
+          "metrics": {
+            "views": {
+              "value": 6203,
+              "at": "2026-12-07T10:15:47.723Z",
+              "source": "https://www.instagram.com/cooked_dev/reel/DgfsR_shSV9/",
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": false,
+              "displayValue": "6,203"
+            }
+          },
+          "publicationVerifiedAt": "2026-12-07T10:30:31.549108+00:00",
+          "verificationEvidence": "Public Reel metadata independently verified the exact shortcode, owner handle, caption and publication date."
+        }
+      },
+      "assetUrl": null,
+      "thumbnail": null,
+      "number": 182
+    },
+    {
+      "id": "instagram-Dgf7HEZh1pb",
+      "title": "Claude, why do I need a whole team to apply to YC? \n\n#Claude #ClaudeCode #VibeCoding #ClaudeSkills #YCombinato",
+      "caption": "Claude, why do I need a whole team to apply to YC? \n\n#Claude #ClaudeCode #VibeCoding #ClaudeSkills #YCombinator",
+      "publishedAt": "2026-12-03T19:52:49+00:00",
+      "posts": {
+        "instagram": {
+          "id": "Dgf7HEZh1pb",
+          "url": "https://www.instagram.com/cooked_dev/reel/Dgf7HEZh1pb/",
+          "metrics": {
+            "views": {
+              "value": 2322,
+              "at": "2026-12-07T10:15:47.723Z",
+              "source": "https://www.instagram.com/cooked_dev/reel/Dgf7HEZh1pb/",
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": false,
+              "displayValue": "2,322"
+            }
+          },
+          "publicationVerifiedAt": "2026-12-07T10:30:31.597631+00:00",
+          "verificationEvidence": "Public Reel metadata independently verified the exact shortcode, owner handle, caption and publication date."
+        }
+      },
+      "assetUrl": null,
+      "thumbnail": null,
+      "number": 183
+    },
+    {
+      "id": "instagram-DghsJSYts6t",
+      "title": "Claude, why am I not a senior engineer yet? \n\n#Claude #ClaudeCode #VibeCoding #ClaudeSkills #SeniorDev",
+      "caption": "Claude, why am I not a senior engineer yet? \n\n#Claude #ClaudeCode #VibeCoding #ClaudeSkills #SeniorDev",
+      "publishedAt": "2026-12-04T12:20:38+00:00",
+      "posts": {
+        "instagram": {
+          "id": "DghsJSYts6t",
+          "url": "https://www.instagram.com/cooked_dev/reel/DghsJSYts6t/",
+          "metrics": {
+            "views": {
+              "value": 4053,
+              "at": "2026-12-07T10:15:47.723Z",
+              "source": "https://www.instagram.com/cooked_dev/reel/DghsJSYts6t/",
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": false,
+              "displayValue": "4,053"
+            }
+          },
+          "publicationVerifiedAt": "2026-12-07T10:30:31.513070+00:00",
+          "verificationEvidence": "Public Reel metadata independently verified the exact shortcode, owner handle, caption and publication date."
+        }
+      },
+      "assetUrl": null,
+      "thumbnail": null,
+      "number": 184
+    },
+    {
+      "id": "instagram-Dgn0-84Bsvj",
+      "title": "Comment \"RENT\" and I'll send you the whole system + free setup guide 🔥\n#claudecode #ai #sidehustle #vibecoding",
+      "caption": "Comment \"RENT\" and I'll send you the whole system + free setup guide 🔥\n#claudecode #ai #sidehustle #vibecoding #freelance",
+      "publishedAt": "2026-12-06T21:33:13+00:00",
+      "posts": {
+        "instagram": {
+          "id": "Dgn0-84Bsvj",
+          "url": "https://www.instagram.com/cooked_dev/reel/Dgn0-84Bsvj/",
+          "metrics": {
+            "views": {
+              "value": 6554,
+              "at": "2026-12-07T10:15:47.723Z",
+              "source": "https://www.instagram.com/cooked_dev/reel/Dgn0-84Bsvj/",
+              "evidenceUrl": "https://www.instagram.com/cooked_dev/reels/",
+              "method": "public_visible_instagram_reels_grid",
+              "approximate": false,
+              "displayValue": "6,554"
+            }
+          },
+          "publicationVerifiedAt": "2026-12-07T10:30:29.637170+00:00",
+          "verificationEvidence": "Public Reel metadata independently verified the exact shortcode, owner handle, caption and publication date."
+        }
+      },
+      "assetUrl": null,
+      "thumbnail": null,
+      "number": 185
     }
   ],
   "history": [
-    {
-      "at": "2026-11-05T06:09:02.300096+00:00",
-      "views": 2230740,
-      "posts": 151,
-      "approximate": true,
-      "partial": false
-    },
     {
       "at": "2026-11-05T06:09:27.890370+00:00",
       "views": 2231691,
@@ -27271,6 +27696,13 @@
       "posts": 226,
       "approximate": true,
       "partial": false
+    },
+    {
+      "at": "2026-12-07T10:29:02.385Z",
+      "views": 3933566,
+      "posts": 240,
+      "approximate": true,
+      "partial": false
     }
   ],
   "assetLibrary": {
@@ -27281,8 +27713,8 @@
   },
   "mcpMergedAt": "2026-10-20T09:22:29.266077+00:00",
   "changes24h": {
-    "at": "2026-12-07T09:58:50.347834+00:00",
-    "baselineAt": "2026-12-06T09:10:30.715130+00:00",
+    "at": "2026-12-07T10:29:02.385Z",
+    "baselineAt": "2026-12-06T11:01:22.104610+00:00",
     "views": null,
     "likes": null,
     "followers": null
