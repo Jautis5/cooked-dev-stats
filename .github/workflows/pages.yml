@@ -5,6 +5,7 @@ on:
     paths: ['site/**', 'scripts/build_pages.py', 'scripts/version_assets.py', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -26,7 +27,35 @@ jobs:
       - name: Bundle site and latest fallback observations
         run: python3 scripts/build_pages.py
       - uses: actions/upload-pages-artifact@v3
+        id: upload
         with:
           path: _site
+      - name: Wait for the uploaded Pages artifact to be listed
+        timeout-minutes: 1
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          if [[ ! "$PAGES_ARTIFACT_ID" =~ ^[0-9]+$ ]]; then
+            echo '::error::The upload did not return a valid Pages artifact ID.'
+            exit 1
+          fi
+          url="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages"
+          for attempt in 1 2 3 4 5 6 7; do
+            if curl --fail --silent --show-error --max-time 4 \
+              -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$url" \
+              | jq -e --arg id "$PAGES_ARTIFACT_ID" '
+                .artifacts | length == 1 and (.[0] | .name == "github-pages" and
+                    (.id | tostring) == $id and .expired == false)
+              ' >/dev/null; then
+              exit 0
+            fi
+            if [[ "$attempt" != 7 ]]; then
+              sleep 3
+            fi
+          done
+          echo '::error::The uploaded Pages artifact is still missing from the workflow run listing.'
+          exit 1
       - uses: actions/deploy-pages@v4
         id: deployment
