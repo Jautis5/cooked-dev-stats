@@ -53,7 +53,7 @@ jobs:
           import yt_dlp
           from playwright.sync_api import sync_playwright
           sys.path.insert(0, 'scripts')
-          from import_channel_capture import merge
+          from import_channel_capture import FACEBOOK_GRID_VIEWS, collection_run_key, merge
           from collect_channels import record
           root = pathlib.Path.cwd()
           def stamp():
@@ -64,9 +64,9 @@ jobs:
               raw, unit = m.groups()
               if ',' in raw and not unit and len(raw.split(',')[-1]) == 3:raw = raw.replace(',', '')
               else:raw = raw.replace(',', '.')
-              return dict(value=round(float(raw)*{'':1,'K':1000,'M':1000000,'B':1000000000}[unit.upper()]), approximate=bool(unit))
-          assert count('67K') == {'value':67000,'approximate':True}
-          assert count('446') == {'value':446,'approximate':False}
+              return dict(value=round(float(raw)*{'':1,'K':1000,'M':1000000,'B':1000000000}[unit.upper()]), approximate=bool(unit), displayValue=label.strip())
+          assert count('67K') == {'value':67000,'approximate':True,'displayValue':'67K'}
+          assert count('446') == {'value':446,'approximate':False,'displayValue':'446'}
           assert count('Log in') is None
           with sync_playwright() as p:
               browser = p.chromium.launch(headless=True, args=['--mute-audio'])
@@ -117,8 +117,8 @@ jobs:
                           if not info.get('formats') and not info.get('url'):continue
                           caption = info.get('description') or info.get('title')
                           if not caption:continue
-                          post = dict(id=item['id'],url=item['url'],caption=caption,public=True,isVideo=True,ownerPageId=str(owner),metrics={'views':item['metric']})
-                          capture = dict(channelId=channel['id'],platforms={'facebook':dict(accountUrl=account['url'],browserProfile='github-actions-anonymous',observedAt=item['at'],completeList=False,posts=[post])})
+                          post = dict(id=item['id'],url=item['url'],caption=caption,public=True,isVideo=True,ownerPageId=str(owner),metrics={FACEBOOK_GRID_VIEWS:item['metric']})
+                          capture = dict(channelId=channel['id'],platforms={'facebook':dict(accountUrl=account['url'],browserProfile='github-actions-anonymous',observedAt=item['at'],collectionRunKey=collection_run_key(),completeList=False,posts=[post])})
                           data = merge(data,capture)
                           imported += 1
                       except Exception as e:
