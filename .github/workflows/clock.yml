@@ -22,13 +22,19 @@ jobs:
   tick:
     if: github.event.repository.private == false && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 10
     environment:
       name: ${{ inputs.timer || 'social-stats-clock' }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            /scripts/cloud_api.py
+            /scripts/cloud_clock.py
+            /scripts/snapshot_merge.py
+          sparse-checkout-cone-mode: false
       - name: Check collection and hand off the next timed publication
         env:
           GH_TOKEN: ${{ github.token }}

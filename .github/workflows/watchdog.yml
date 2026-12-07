@@ -15,11 +15,20 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            /data/collection-policy.json
+            /data/health.json
+            /scripts/cloud_api.py
+            /scripts/cloud_clock.py
+            /scripts/snapshot_merge.py
+            /scripts/watchdog.py
+          sparse-checkout-cone-mode: false
       - name: Check cloud heartbeat and recover missing runs
         env:
           GH_TOKEN: ${{ github.token }}
