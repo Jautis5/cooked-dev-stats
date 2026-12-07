@@ -1,7 +1,22 @@
 """Import a private, DOM-visible batch into one explicitly identified public channel feed."""
-import argparse, copy, datetime, json, pathlib, re
+import argparse, copy, datetime, json, os, pathlib, re
 from urllib.parse import urlsplit, parse_qs
 import collect_channels
+
+FACEBOOK_GRID_VIEWS = 'publicGridViews'
+FACEBOOK_GRID_METHOD = 'cloud_browser_facebook_grid'
+FACEBOOK_GRID_DEFINITION = 'Facebook public Reels grid view counter; distinct from Content Library Views and facebookPublicVideoViews'
+
+
+def collection_run_key():
+    run_id = os.environ.get('GITHUB_RUN_ID', '')
+    attempt = os.environ.get('GITHUB_RUN_ATTEMPT', '')
+    return f'{run_id}:{attempt}' if run_id.isdecimal() and attempt.isdecimal() else None
+
+
+def grid_observed_in_run(metric, run_key):
+    return bool(run_key and metric.get('method') == FACEBOOK_GRID_METHOD and metric.get('collectionRunKey') == run_key)
+
 
 def merge(data,capture):
     if capture.get('channelId')!=data.get('channelId','cooked-dev'):raise ValueError('Wrong channel')
@@ -17,7 +32,7 @@ def merge(data,capture):
             if batch.get('profileMetrics'):raise ValueError('Cloud source has no verified profile metrics')
             for post in batch.get('posts', []):
                 if str(post.get('ownerPageId', '')) != str(owner) or post.get('public') is not True or post.get('isVideo') is not True:raise ValueError('Cloud publication owner or public video unverified')
-                if set(post.get('metrics', {})) - {'views'}:raise ValueError('Unsupported cloud grid metric')
+                if set(post.get('metrics', {})) - {FACEBOOK_GRID_VIEWS}:raise ValueError('Unsupported cloud grid metric')
         elif batch.get('browserProfile')!='lostastronaut.space':raise ValueError('Wrong browser profile')
         at=batch['observedAt'];observed=datetime.datetime.fromisoformat(at.replace('Z','+00:00'))
         if observed.tzinfo is None or observed.timestamp()>datetime.datetime.now(datetime.timezone.utc).timestamp()+300:raise ValueError('Invalid observation time')
@@ -39,7 +54,15 @@ def merge(data,capture):
                 if isinstance(value,bool) or not isinstance(value,int) or value<0:raise ValueError('Invalid metric')
                 old=target.setdefault('metrics',{}).get(key,{})
                 if old.get('at') and datetime.datetime.fromisoformat(old['at'].replace('Z','+00:00'))>observed:continue
-                target['metrics'][key]={'value':value,'at':at,'source':url,'method':'cloud_browser_facebook_grid' if cloud else 'browser_bulk','approximate':raw.get('approximate') is True}
+                target['metrics'][key]={'value':value,'at':at,'source':url,'method':FACEBOOK_GRID_METHOD if cloud else 'browser_bulk','approximate':raw.get('approximate') is True}
+                if cloud:
+                    metric = target['metrics'][key]
+                    metric['definition'] = FACEBOOK_GRID_DEFINITION
+                    metric['evidenceUrl'] = account['url'] + ('&sk=reels_tab' if 'profile.php?' in account['url'] else '')
+                    if raw.get('displayValue'):
+                        metric['displayValue'] = raw['displayValue']
+                    if batch.get('collectionRunKey'):
+                        metric['collectionRunKey'] = batch['collectionRunKey']
         metrics(account,batch.get('profileMetrics',{}),account['url'])
         active=0
         for post in batch.get('posts',[]):

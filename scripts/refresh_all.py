@@ -2,6 +2,7 @@
 import concurrent.futures, copy, datetime, json, os, pathlib, re, sys
 import collect as base
 import collect_channels as extra
+from import_channel_capture import collection_run_key, grid_observed_in_run
 from snapshot_merge import validate, timestamp
 from publications import reconcile, publication_id
 from inventory_health import inventory_health, preserve_verified_inventory
@@ -17,9 +18,9 @@ def write_json(path, value):
     temp.replace(path)
 
 
-def metric_health(data, observed_at):
+def metric_health(data, observed_at, run_key=None):
     def fresh(metric):
-        return timestamp(metric.get('at')) >= timestamp(observed_at)
+        return timestamp(metric.get('at')) >= timestamp(observed_at) or grid_observed_in_run(metric, run_key)
     out = {}
     for account in data['accounts']:
         objects = [account] + [v['posts'][account['id']] for v in data['videos'] if account['id'] in v['posts']]
@@ -63,7 +64,7 @@ def include_facebook_public_counters(data, health, channel_id, observed_at):
     channel_health = health.get('channels', {}).get(channel_id)
     if not channel_health or channel_health['status'] != 'completed':
         return
-    facebook_health = metric_health(data, health['startedAt'])['facebook']
+    facebook_health = metric_health(data, health['startedAt'], health.get('collectionRunKey'))['facebook']
     channel_health['platforms']['facebook'] = facebook_health
     channel_health['metricsUpdated'] = sum(p['metricsUpdated'] for p in channel_health['platforms'].values())
     data['cloudCollection']['metricsUpdated']['facebook'] = facebook_health['metricsUpdated']
@@ -120,6 +121,9 @@ def refresh(root=ROOT):
     if os.environ.get('GITHUB_ACTIONS') == 'true':
         run_url = 'https://github.com/' + os.environ['GITHUB_REPOSITORY'] + '/actions/runs/' + os.environ['GITHUB_RUN_ID']
     health = {'version': 1, 'startedAt': started, 'provider': 'GitHub Actions' if run_url else 'local_verification', 'trigger': os.environ.get('GITHUB_EVENT_NAME', 'unknown') if run_url else 'local_verification', 'intervalMinutes': policy['intervalMinutes'], 'runUrl': run_url, 'channels': {}}
+    run_key = collection_run_key() if run_url else None
+    if run_key:
+        health['collectionRunKey'] = run_key
     initiator = os.environ.get('COLLECTION_INITIATOR','unknown') if run_url else 'local_verification'
     health['initiator'] = initiator if initiator in ['manual','continuous_clock','watchdog','schedule','local_verification'] else 'unknown'
     clock_id = os.environ.get('COLLECTION_CLOCK_RUN_ID','')
@@ -150,14 +154,15 @@ def refresh(root=ROOT):
                     data['discovery'][platform] = result
             for account in data['accounts']:
                 if account.get('status') == 'unavailable' and any(
-                    base.is_current(m) for obj in [account] + [v['posts'][account['id']] for v in data['videos'] if account['id'] in v['posts']]
+                    base.is_current(m) or grid_observed_in_run(m, run_key)
+                    for obj in [account] + [v['posts'][account['id']] for v in data['videos'] if account['id'] in v['posts']]
                     for m in obj.get('metrics', {}).values()):
                     account.update(status='partial', lastSuccessAt=started, message='Some public metrics refreshed; publication inventory remains incomplete.')
             official_broker.refresh(data)
             reconcile(data)
             preserve_verified_inventory(data, previous)
             # Include fallback measurements in the same run's actual update count.
-            data['cloudCollection']['metricsUpdated'] = {p:h['metricsUpdated'] for p,h in metric_health(data, started).items()}
+            data['cloudCollection']['metricsUpdated'] = {p:h['metricsUpdated'] for p,h in metric_health(data, started, run_key).items()}
             data['schedule'] = {'provider': 'GitHub Actions' if run_url else 'local_verification', 'intervalMinutes': policy['intervalMinutes'], 'cron': policy['cron']}
             data['cloudCollection']['runUrl'] = run_url
             validate(data)
@@ -168,13 +173,13 @@ def refresh(root=ROOT):
                 write_json(path, data)
             else:
                 extra.record(data, path.parent)
-            platforms = metric_health(data, started)
+            platforms = metric_health(data, started, run_key)
             health['channels'][config['id']] = {'status': 'completed', 'checkedAt': started, 'platforms': platforms, 'metricsUpdated': sum(a['metricsUpdated'] for a in platforms.values())}
             print(json.dumps({'channel': config['id'], 'metricsUpdated': health['channels'][config['id']]['metricsUpdated'], 'platforms': platforms}))
         except Exception as error:
             failed += 1
             write_json(path, previous)
-            health['channels'][config['id']] = {'status': 'failed', 'checkedAt': started, 'error': type(error).__name__, 'platforms': metric_health(previous, started), 'metricsUpdated': 0}
+            health['channels'][config['id']] = {'status': 'failed', 'checkedAt': started, 'error': type(error).__name__, 'platforms': metric_health(previous, started, run_key), 'metricsUpdated': 0}
             print('::warning::Cloud collection failed for ' + config['id'] + '; original metric dates retained.')
     health['completedAt'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     health['inventoryAttentionRequired'] = any(p['inventoryAudit']['overdue'] for c in health['channels'].values() for p in c['platforms'].values())

@@ -3,6 +3,7 @@ from unittest.mock import patch
 from snapshot_merge import merge_snapshot, validate
 from publish_refresh import publish
 from refresh_all import include_facebook_public_counters, metric_health
+from import_channel_capture import FACEBOOK_GRID_VIEWS, collection_run_key, merge as import_channel_capture
 
 
 def metric(value, at, source='https://example.com/video'):
@@ -16,6 +17,62 @@ def fixture():
 
 
 class FacebookPublicCounterHealthTests(unittest.TestCase):
+    def test_public_grid_stays_distinct_and_counts_only_in_the_correct_run_attempt(self):
+        account_url = 'https://www.facebook.com/profile.php?id=456'
+        post_url = 'https://www.facebook.com/reel/123'
+        started = '2026-12-07T10:41:00Z'
+        grid_at = '2026-12-07T10:39:42Z'
+        player_at = '2026-12-07T10:43:35Z'
+        views = metric(204, '2026-11-23T08:16:41Z', post_url)
+        player = metric(82, '2026-12-07T10:05:38Z', post_url)
+        data = {
+            'version': 1, 'channelId': 'facebook-grid-test',
+            'accounts': [{'id': 'facebook', 'name': 'Facebook', 'url': account_url, 'status': 'unavailable'}],
+            'videos': [{'id': 'fb-123', 'number': 1, 'posts': {'facebook': {
+                'id': '123', 'url': post_url, 'metrics': {'views': views, 'facebookPublicVideoViews': player}}}}],
+            'discovery': {'facebook': {'status': 'session_required', 'complete': False}},
+            'cloudCollection': {'metricsUpdated': {'facebook': 0}},
+        }
+        with patch.dict('os.environ', {'GITHUB_RUN_ID': '47801622321', 'GITHUB_RUN_ATTEMPT': '2'}):
+            run_key = collection_run_key()
+        capture = {'channelId': 'facebook-grid-test', 'platforms': {'facebook': {
+            'accountUrl': account_url, 'browserProfile': 'github-actions-anonymous', 'observedAt': grid_at,
+            'collectionRunKey': run_key, 'completeList': False,
+            'posts': [{'id': '123', 'url': post_url+'/', 'caption': 'Verified public video', 'public': True,
+                       'isVideo': True, 'ownerPageId': '456', 'metrics': {
+                           FACEBOOK_GRID_VIEWS: {'value': 1500, 'approximate': True, 'displayValue': '1.5K'}}}]}}}
+
+        merged = import_channel_capture(data, capture)
+
+        metrics = merged['videos'][0]['posts']['facebook']['metrics']
+        self.assertEqual(metrics['views'], views)
+        self.assertEqual(metrics['facebookPublicVideoViews'], player)
+        self.assertEqual(metrics[FACEBOOK_GRID_VIEWS]['at'], grid_at)
+        self.assertEqual(metrics[FACEBOOK_GRID_VIEWS]['source'], post_url)
+        self.assertEqual(metrics[FACEBOOK_GRID_VIEWS]['evidenceUrl'], account_url + '&sk=reels_tab')
+        self.assertEqual(metrics[FACEBOOK_GRID_VIEWS]['displayValue'], '1.5K')
+        self.assertTrue(metrics[FACEBOOK_GRID_VIEWS]['approximate'])
+        report = metric_health(merged, started, run_key)['facebook']
+        self.assertEqual(report['metricCoverage'][FACEBOOK_GRID_VIEWS]['updated'], 1)
+        self.assertEqual(report['viewsUpdated'], 0)
+        self.assertEqual(report['metricCoverage']['facebookPublicVideoViews']['updated'], 0)
+        self.assertFalse(report['inventoryComplete'])
+        self.assertEqual(metric_health(merged, started, '47801622321:1')['facebook']['metricsUpdated'], 0)
+        self.assertEqual(metric_health(merged, started)['facebook']['metricsUpdated'], 0)
+
+        metrics['facebookPublicVideoViews'] = metric(90, player_at, post_url)
+        channel = {'status': 'completed', 'platforms': {'facebook': report}, 'metricsUpdated': 1}
+        health = {'startedAt': started, 'completedAt': player_at, 'collectionRunKey': run_key,
+                  'channels': {'facebook-grid-test': channel}}
+        include_facebook_public_counters(merged, health, 'facebook-grid-test', player_at)
+        self.assertEqual(channel['metricsUpdated'], 2)
+        self.assertEqual(channel['platforms']['facebook']['metricCoverage'][FACEBOOK_GRID_VIEWS]['updated'], 1)
+        self.assertEqual(channel['platforms']['facebook']['viewsUpdated'], 0)
+
+        capture['platforms']['facebook']['posts'][0]['metrics'] = {'views': 1}
+        with self.assertRaisesRegex(ValueError, 'Unsupported cloud grid metric'):
+            import_channel_capture(data, capture)
+
     def test_later_public_counter_is_counted_without_replacing_standard_views(self):
         started = '2026-12-07T01:52:00Z'
         cloud_done = '2026-12-07T01:59:41Z'
