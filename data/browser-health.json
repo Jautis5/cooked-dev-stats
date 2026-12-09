@@ -2,8 +2,8 @@
   "version": 1,
   "provider": "authorized_local_browser",
   "trigger": "verified_browser_bundle",
-  "startedAt": "2026-12-09T11:57:50.952Z",
-  "completedAt": "2026-12-09T12:02:35.959393+00:00",
+  "startedAt": "2026-12-09T12:48:39.728Z",
+  "completedAt": "2026-12-09T12:48:39.728Z",
   "intervalMinutes": 15,
   "status": "completed_with_gaps",
   "channels": {
@@ -1650,27 +1650,27 @@
     },
     "lumo-wins": {
       "status": "completed_with_gaps",
-      "checkedAt": "2026-12-09T12:02:35.959393+00:00",
+      "checkedAt": "2026-12-09T12:48:39.728Z",
       "platforms": {
         "instagram": {
           "name": "Instagram",
           "status": "partial",
-          "metricsUpdated": 13,
-          "metricsKnown": 81,
-          "viewsUpdated": 12,
+          "metricsUpdated": 23,
+          "metricsKnown": 89,
+          "viewsUpdated": 22,
           "postsKnown": 26,
           "viewsKnown": 26,
           "metricCoverage": {
             "comments": {
-              "known": 22,
+              "known": 26,
               "updated": 0,
-              "missing": 4,
+              "missing": 0,
               "oldestAt": "2026-11-21T00:41:56.479028+00:00"
             },
             "likes": {
-              "known": 22,
+              "known": 26,
               "updated": 0,
-              "missing": 4,
+              "missing": 0,
               "oldestAt": "2026-11-21T00:41:56.479014+00:00"
             },
             "reposts": {
@@ -1687,7 +1687,7 @@
             },
             "views": {
               "known": 26,
-              "updated": 12,
+              "updated": 22,
               "missing": 0,
               "oldestAt": "2026-11-20T11:14:12.431Z"
             }
@@ -1695,10 +1695,10 @@
           "oldestViewAt": "2026-11-20T11:14:12.431Z",
           "inventoryStatus": "session_required",
           "inventoryComplete": false,
-          "inventoryCheckedAt": "2026-12-09T11:47:57.538489+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:36:34.490164+00:00",
           "inventoryAudit": {
             "lastVerifiedAt": "2026-11-23T08:15:34.594Z",
-            "ageMinutes": 23262.3,
+            "ageMinutes": 23313.1,
             "overdue": true,
             "state": "overdue",
             "maxAgeMinutes": 120
@@ -1709,7 +1709,7 @@
             "source": "https://www.instagram.com/lumo.wins/",
             "method": "browser_bulk"
           },
-          "latestMetricAt": "2026-12-09T11:59:01.742Z",
+          "latestMetricAt": "2026-12-09T12:48:39.728Z",
           "access": "authorization_required"
         },
         "tiktok": {
@@ -1725,37 +1725,37 @@
               "known": 18,
               "updated": 0,
               "missing": 0,
-              "oldestAt": "2026-12-09T11:53:38.483408+00:00"
+              "oldestAt": "2026-12-09T12:42:12.279782+00:00"
             },
             "likes": {
               "known": 18,
               "updated": 0,
               "missing": 0,
-              "oldestAt": "2026-12-09T11:53:38.483404+00:00"
+              "oldestAt": "2026-12-09T12:42:12.279777+00:00"
             },
             "saves": {
               "known": 18,
               "updated": 0,
               "missing": 0,
-              "oldestAt": "2026-12-09T11:53:38.483414+00:00"
+              "oldestAt": "2026-12-09T12:42:12.279789+00:00"
             },
             "shares": {
               "known": 18,
               "updated": 0,
               "missing": 0,
-              "oldestAt": "2026-12-09T11:53:38.483412+00:00"
+              "oldestAt": "2026-12-09T12:42:12.279786+00:00"
             },
             "views": {
               "known": 18,
               "updated": 0,
               "missing": 0,
-              "oldestAt": "2026-12-09T11:53:38.483383+00:00"
+              "oldestAt": "2026-12-09T12:42:12.279747+00:00"
             }
           },
-          "oldestViewAt": "2026-12-09T11:53:38.483383+00:00",
+          "oldestViewAt": "2026-12-09T12:42:12.279747+00:00",
           "inventoryStatus": "partial",
           "inventoryComplete": false,
-          "inventoryCheckedAt": "2026-12-09T11:47:57.538489+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:36:34.490164+00:00",
           "inventoryAudit": {
             "lastVerifiedAt": null,
             "ageMinutes": null,
@@ -1765,16 +1765,16 @@
           },
           "reportedPostCount": {
             "value": 18,
-            "at": "2026-12-09T11:53:36.298818+00:00",
+            "at": "2026-12-09T12:42:11.873887+00:00",
             "source": "https://www.tiktok.com/@lumo.wins",
             "approximate": false,
-            "collectionCycleAt": "2026-12-09T11:47:57.538489+00:00"
+            "collectionCycleAt": "2026-12-09T12:36:34.490164+00:00"
           },
-          "latestMetricAt": "2026-12-09T11:54:12.293110+00:00",
+          "latestMetricAt": "2026-12-09T12:42:22.259512+00:00",
           "access": "public_cloud"
         }
       },
-      "metricsUpdated": 13
+      "metricsUpdated": 23
     }
   }
 }
