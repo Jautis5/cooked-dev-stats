@@ -2,62 +2,62 @@
   "version": 1,
   "provider": "authorized_local_browser",
   "trigger": "verified_browser_bundle",
-  "startedAt": "2026-12-09T12:48:39.728Z",
-  "completedAt": "2026-12-09T12:48:39.728Z",
+  "startedAt": "2026-12-09T12:49:50.635Z",
+  "completedAt": "2026-12-09T12:54:46.437811+00:00",
   "intervalMinutes": 15,
   "status": "completed_with_gaps",
   "channels": {
     "cooked-dev": {
       "status": "completed_with_gaps",
-      "checkedAt": "2026-12-09T12:02:35.959393+00:00",
+      "checkedAt": "2026-12-09T12:54:46.437811+00:00",
       "platforms": {
         "instagram": {
           "name": "Instagram",
           "status": "partial",
-          "metricsUpdated": 13,
-          "metricsKnown": 395,
-          "viewsUpdated": 12,
-          "postsKnown": 95,
-          "viewsKnown": 95,
+          "metricsUpdated": 279,
+          "metricsKnown": 404,
+          "viewsUpdated": 90,
+          "postsKnown": 96,
+          "viewsKnown": 96,
           "metricCoverage": {
             "comments": {
-              "known": 91,
-              "updated": 0,
-              "missing": 4,
-              "oldestAt": "2026-12-09T05:35:27.906524+00:00"
+              "known": 95,
+              "updated": 94,
+              "missing": 1,
+              "oldestAt": "2026-12-09T12:38:07.079124+00:00"
             },
             "likes": {
-              "known": 91,
-              "updated": 0,
-              "missing": 4,
-              "oldestAt": "2026-12-09T05:35:27.906512+00:00"
+              "known": 95,
+              "updated": 94,
+              "missing": 1,
+              "oldestAt": "2026-12-09T12:38:07.079112+00:00"
             },
             "reposts": {
               "known": 50,
               "updated": 0,
-              "missing": 45,
+              "missing": 46,
               "oldestAt": "2026-11-16T09:58:29.413Z"
             },
             "shares": {
               "known": 64,
               "updated": 0,
-              "missing": 31,
+              "missing": 32,
               "oldestAt": "2026-11-16T09:58:29.413Z"
             },
             "views": {
-              "known": 95,
-              "updated": 12,
+              "known": 96,
+              "updated": 90,
               "missing": 0,
-              "oldestAt": "2026-11-23T08:12:54Z"
+              "oldestAt": "2026-11-23T08:16:27Z"
             }
           },
-          "oldestViewAt": "2026-11-23T08:12:54Z",
+          "oldestViewAt": "2026-11-23T08:16:27Z",
           "inventoryStatus": "session_required",
           "inventoryComplete": false,
-          "inventoryCheckedAt": "2026-12-09T11:47:57.538489+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:51:21.315393+00:00",
           "inventoryAudit": {
             "lastVerifiedAt": "2026-11-23T08:16:41.104Z",
-            "ageMinutes": 23261.2,
+            "ageMinutes": 23313.2,
             "overdue": true,
             "state": "overdue",
             "maxAgeMinutes": 120
@@ -67,96 +67,102 @@
             "at": "2026-11-23T08:16:41Z",
             "source": "https://www.instagram.com/cooked_dev/"
           },
-          "latestMetricAt": "2026-12-09T11:57:50.952Z",
+          "latestMetricAt": "2026-12-09T12:53:55.009836+00:00",
           "access": "authorization_required"
         },
         "tiktok": {
           "name": "TikTok",
           "status": "partial",
-          "metricsUpdated": 0,
-          "metricsKnown": 496,
-          "viewsUpdated": 0,
-          "postsKnown": 91,
-          "viewsKnown": 91,
+          "metricsUpdated": 442,
+          "metricsKnown": 508,
+          "viewsUpdated": 93,
+          "postsKnown": 93,
+          "viewsKnown": 93,
           "metricCoverage": {
             "comments": {
-              "known": 86,
-              "updated": 0,
+              "known": 88,
+              "updated": 86,
               "missing": 5,
               "oldestAt": "2026-11-16T09:53:49.679812+00:00"
             },
             "likes": {
-              "known": 86,
-              "updated": 0,
+              "known": 88,
+              "updated": 86,
               "missing": 5,
               "oldestAt": "2026-11-16T09:53:49.679807+00:00"
             },
             "publicGridViews": {
               "known": 53,
               "updated": 0,
-              "missing": 38,
+              "missing": 40,
               "oldestAt": "2026-11-04T09:21:20.947Z"
             },
+            "reposts": {
+              "known": 2,
+              "updated": 2,
+              "missing": 91,
+              "oldestAt": "2026-12-09T12:53:16.302929+00:00"
+            },
             "saves": {
-              "known": 86,
-              "updated": 0,
+              "known": 88,
+              "updated": 86,
               "missing": 5,
               "oldestAt": "2026-11-16T09:53:49.679818+00:00"
             },
             "shares": {
-              "known": 86,
-              "updated": 0,
+              "known": 88,
+              "updated": 86,
               "missing": 5,
               "oldestAt": "2026-11-16T09:53:49.679815+00:00"
             },
             "views": {
-              "known": 91,
-              "updated": 0,
+              "known": 93,
+              "updated": 93,
               "missing": 0,
-              "oldestAt": "2026-11-16T09:53:50.138940+00:00"
+              "oldestAt": "2026-12-09T12:51:19.986404+00:00"
             }
           },
-          "oldestViewAt": "2026-11-16T09:53:50.138940+00:00",
+          "oldestViewAt": "2026-12-09T12:51:19.986404+00:00",
           "inventoryStatus": "partial",
           "inventoryComplete": false,
-          "inventoryCheckedAt": "2026-12-09T11:47:57.538489+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:51:21.315393+00:00",
           "inventoryAudit": {
             "lastVerifiedAt": "2026-11-10T10:34:46.205Z",
-            "ageMinutes": 41843.1,
+            "ageMinutes": 41895.1,
             "overdue": true,
             "state": "overdue",
             "maxAgeMinutes": 120
           },
           "reportedPostCount": {
             "value": 95,
-            "at": "2026-12-09T11:48:16.283583+00:00",
+            "at": "2026-12-09T12:51:41.793374+00:00",
             "source": "https://www.tiktok.com/@cooked_dev_",
             "approximate": false,
-            "collectionCycleAt": "2026-12-09T11:47:57.538489+00:00"
+            "collectionCycleAt": "2026-12-09T12:51:21.315393+00:00"
           },
-          "latestMetricAt": "2026-12-09T11:49:49.525644+00:00",
+          "latestMetricAt": "2026-12-09T12:53:53.898700+00:00",
           "access": "public_cloud"
         },
         "youtube": {
           "name": "YouTube",
           "status": "partial",
-          "metricsUpdated": 0,
+          "metricsUpdated": 37,
           "metricsKnown": 86,
-          "viewsUpdated": 0,
+          "viewsUpdated": 21,
           "postsKnown": 23,
           "viewsKnown": 23,
           "metricCoverage": {
             "comments": {
               "known": 14,
-              "updated": 0,
+              "updated": 2,
               "missing": 9,
               "oldestAt": "2026-10-26T14:14:21.250Z"
             },
             "likes": {
               "known": 23,
-              "updated": 0,
+              "updated": 14,
               "missing": 0,
-              "oldestAt": "2026-12-08T20:59:04.581577+00:00"
+              "oldestAt": "2026-12-09T11:48:20.415005+00:00"
             },
             "publicGridViews": {
               "known": 23,
@@ -172,18 +178,18 @@
             },
             "views": {
               "known": 23,
-              "updated": 0,
+              "updated": 21,
               "missing": 0,
-              "oldestAt": "2026-12-08T20:59:04.581532+00:00"
+              "oldestAt": "2026-12-09T11:48:20.414958+00:00"
             }
           },
-          "oldestViewAt": "2026-12-08T20:59:04.581532+00:00",
+          "oldestViewAt": "2026-12-09T11:48:20.414958+00:00",
           "inventoryStatus": "checked",
           "inventoryComplete": true,
-          "inventoryCheckedAt": "2026-12-09T11:48:12.737293+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:51:37.459699+00:00",
           "inventoryAudit": {
-            "lastVerifiedAt": "2026-12-09T11:48:12.737293+00:00",
-            "ageMinutes": 9.6,
+            "lastVerifiedAt": "2026-12-09T12:51:37.459699+00:00",
+            "ageMinutes": 0.0,
             "overdue": false,
             "state": "current",
             "maxAgeMinutes": 120
@@ -196,35 +202,35 @@
             "approximate": false,
             "displayValue": "23"
           },
-          "latestMetricAt": "2026-12-09T11:49:02.522881+00:00",
+          "latestMetricAt": "2026-12-09T12:52:44.971616+00:00",
           "access": "public_cloud"
         },
         "x": {
           "name": "X",
           "status": "partial",
-          "metricsUpdated": 0,
+          "metricsUpdated": 61,
           "metricsKnown": 79,
-          "viewsUpdated": 0,
+          "viewsUpdated": 12,
           "postsKnown": 12,
           "viewsKnown": 12,
           "metricCoverage": {
             "comments": {
               "known": 12,
-              "updated": 0,
+              "updated": 12,
               "missing": 0,
-              "oldestAt": "2026-12-09T11:48:14.043943+00:00"
+              "oldestAt": "2026-12-09T12:51:39.937976+00:00"
             },
             "likes": {
               "known": 12,
-              "updated": 0,
+              "updated": 12,
               "missing": 0,
-              "oldestAt": "2026-12-09T11:48:14.043939+00:00"
+              "oldestAt": "2026-12-09T12:51:39.937946+00:00"
             },
             "postViews": {
               "known": 12,
-              "updated": 0,
+              "updated": 12,
               "missing": 0,
-              "oldestAt": "2026-11-04T11:33:34.945Z"
+              "oldestAt": "2026-12-09T12:51:56.078052+00:00"
             },
             "reposts": {
               "known": 12,
@@ -240,24 +246,24 @@
             },
             "shares": {
               "known": 12,
-              "updated": 0,
+              "updated": 12,
               "missing": 0,
-              "oldestAt": "2026-12-09T11:48:14.043946+00:00"
+              "oldestAt": "2026-12-09T12:51:39.937981+00:00"
             },
             "views": {
               "known": 12,
-              "updated": 0,
+              "updated": 12,
               "missing": 0,
-              "oldestAt": "2026-12-09T11:48:14.043927+00:00"
+              "oldestAt": "2026-12-09T12:51:39.937934+00:00"
             }
           },
-          "oldestViewAt": "2026-12-09T11:48:14.043927+00:00",
+          "oldestViewAt": "2026-12-09T12:51:39.937934+00:00",
           "inventoryStatus": "partial",
           "inventoryComplete": false,
-          "inventoryCheckedAt": "2026-12-09T11:47:57.538489+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:51:21.315393+00:00",
           "inventoryAudit": {
             "lastVerifiedAt": "2026-11-04T11:35:52.431Z",
-            "ageMinutes": 50422.0,
+            "ageMinutes": 50474.0,
             "overdue": true,
             "state": "overdue",
             "maxAgeMinutes": 120
@@ -269,13 +275,13 @@
             "method": "browser_bulk",
             "approximate": false
           },
-          "latestMetricAt": "2026-12-09T11:48:14.044144+00:00",
+          "latestMetricAt": "2026-12-09T12:53:07.231839+00:00",
           "access": "public_cloud"
         },
         "facebook": {
           "name": "Facebook",
           "status": "partial",
-          "metricsUpdated": 0,
+          "metricsUpdated": 52,
           "metricsKnown": 189,
           "viewsUpdated": 0,
           "postsKnown": 26,
@@ -289,9 +295,9 @@
             },
             "facebookPublicVideoViews": {
               "known": 26,
-              "updated": 0,
+              "updated": 26,
               "missing": 0,
-              "oldestAt": "2026-12-09T11:54:14.046135+00:00"
+              "oldestAt": "2026-12-09T12:59:39.955452+00:00"
             },
             "likes": {
               "known": 26,
@@ -301,9 +307,9 @@
             },
             "publicGridViews": {
               "known": 26,
-              "updated": 0,
+              "updated": 26,
               "missing": 0,
-              "oldestAt": "2026-11-10T10:17:37.690Z"
+              "oldestAt": "2026-12-09T12:51:54.192Z"
             },
             "publicReelViews": {
               "known": 18,
@@ -333,10 +339,10 @@
           "oldestViewAt": "2026-11-23T08:16:41Z",
           "inventoryStatus": "session_required",
           "inventoryComplete": false,
-          "inventoryCheckedAt": "2026-12-09T11:47:57.538489+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:51:21.315393+00:00",
           "inventoryAudit": {
             "lastVerifiedAt": "2026-11-16T10:43:04.217Z",
-            "ageMinutes": 33194.8,
+            "ageMinutes": 33246.8,
             "overdue": true,
             "state": "overdue",
             "maxAgeMinutes": 120
@@ -348,15 +354,15 @@
             "method": "browser_bulk",
             "approximate": false
           },
-          "latestMetricAt": "2026-12-09T11:54:22.444840+00:00",
+          "latestMetricAt": "2026-12-09T12:59:50.707223+00:00",
           "access": "authorization_required"
         }
       },
-      "metricsUpdated": 13
+      "metricsUpdated": 871
     },
     "indian-builds": {
       "status": "completed_with_gaps",
-      "checkedAt": "2026-12-07T10:31:11.247970+00:00",
+      "checkedAt": "2026-12-09T12:54:46.437811+00:00",
       "platforms": {
         "instagram": {
           "name": "Instagram",
@@ -395,10 +401,10 @@
           "oldestViewAt": "2026-11-10T10:02:21.638Z",
           "inventoryStatus": "session_required",
           "inventoryComplete": false,
-          "inventoryCheckedAt": "2026-12-07T09:58:50.347834+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:51:21.315393+00:00",
           "inventoryAudit": {
             "lastVerifiedAt": "2026-11-10T10:02:21.638Z",
-            "ageMinutes": 38893.4,
+            "ageMinutes": 41927.5,
             "overdue": true,
             "state": "overdue",
             "maxAgeMinutes": 120
@@ -464,10 +470,10 @@
           "oldestViewAt": "2026-11-15T17:04:50.807340+00:00",
           "inventoryStatus": "unavailable",
           "inventoryComplete": false,
-          "inventoryCheckedAt": "2026-12-07T09:58:50.347834+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:51:21.315393+00:00",
           "inventoryAudit": {
             "lastVerifiedAt": "2026-11-10T10:36:08.735Z",
-            "ageMinutes": 38859.6,
+            "ageMinutes": 41893.7,
             "overdue": true,
             "state": "overdue",
             "maxAgeMinutes": 120
@@ -484,7 +490,7 @@
         },
         "facebook": {
           "name": "Facebook",
-          "status": "unavailable",
+          "status": "partial",
           "metricsUpdated": 2,
           "metricsKnown": 12,
           "viewsUpdated": 0,
@@ -499,9 +505,9 @@
             },
             "facebookPublicVideoViews": {
               "known": 1,
-              "updated": 0,
+              "updated": 1,
               "missing": 0,
-              "oldestAt": "2026-12-07T10:05:50.768240+00:00"
+              "oldestAt": "2026-12-09T12:59:52.388008+00:00"
             },
             "likes": {
               "known": 1,
@@ -513,7 +519,7 @@
               "known": 1,
               "updated": 1,
               "missing": 0,
-              "oldestAt": "2026-12-07T10:29:19.834Z"
+              "oldestAt": "2026-12-09T12:52:05.312Z"
             },
             "publicReelViews": {
               "known": 1,
@@ -537,16 +543,16 @@
               "known": 1,
               "updated": 0,
               "missing": 0,
-              "oldestAt": "2026-11-23T08:20:32.528Z"
+              "oldestAt": "2026-12-07T10:39:16.598826+00:00"
             }
           },
-          "oldestViewAt": "2026-11-23T08:20:32.528Z",
+          "oldestViewAt": "2026-12-07T10:39:16.598826+00:00",
           "inventoryStatus": "session_required",
           "inventoryComplete": false,
-          "inventoryCheckedAt": "2026-12-07T09:58:50.347834+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:51:21.315393+00:00",
           "inventoryAudit": {
             "lastVerifiedAt": "2026-11-16T10:41:43.905Z",
-            "ageMinutes": 30214.1,
+            "ageMinutes": 33248.1,
             "overdue": true,
             "state": "overdue",
             "maxAgeMinutes": 120
@@ -558,35 +564,35 @@
             "method": "browser_bulk",
             "approximate": false
           },
-          "latestMetricAt": "2026-12-07T10:29:19.834Z",
+          "latestMetricAt": "2026-12-09T12:59:52.388008+00:00",
           "access": "authorization_required"
         },
         "x": {
           "name": "X",
           "status": "partial",
-          "metricsUpdated": 0,
+          "metricsUpdated": 6,
           "metricsKnown": 10,
-          "viewsUpdated": 0,
+          "viewsUpdated": 1,
           "postsKnown": 1,
           "viewsKnown": 1,
           "metricCoverage": {
             "comments": {
               "known": 1,
-              "updated": 0,
+              "updated": 1,
               "missing": 0,
-              "oldestAt": "2026-12-07T10:01:06.118089+00:00"
+              "oldestAt": "2026-12-09T12:54:00.331461+00:00"
             },
             "likes": {
               "known": 1,
-              "updated": 0,
+              "updated": 1,
               "missing": 0,
-              "oldestAt": "2026-12-07T10:01:06.118086+00:00"
+              "oldestAt": "2026-12-09T12:54:00.331456+00:00"
             },
             "postViews": {
               "known": 1,
-              "updated": 0,
+              "updated": 1,
               "missing": 0,
-              "oldestAt": "2026-11-20T11:16:15.891Z"
+              "oldestAt": "2026-12-09T12:51:56.621682+00:00"
             },
             "reposts": {
               "known": 1,
@@ -596,24 +602,24 @@
             },
             "shares": {
               "known": 1,
-              "updated": 0,
+              "updated": 1,
               "missing": 0,
-              "oldestAt": "2026-12-07T10:01:06.118093+00:00"
+              "oldestAt": "2026-12-09T12:54:00.331464+00:00"
             },
             "views": {
               "known": 1,
-              "updated": 0,
+              "updated": 1,
               "missing": 0,
-              "oldestAt": "2026-12-07T10:01:06.118075+00:00"
+              "oldestAt": "2026-12-09T12:54:00.331444+00:00"
             }
           },
-          "oldestViewAt": "2026-12-07T10:01:06.118075+00:00",
+          "oldestViewAt": "2026-12-09T12:54:00.331444+00:00",
           "inventoryStatus": "partial",
           "inventoryComplete": false,
-          "inventoryCheckedAt": "2026-12-07T09:58:50.347834+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:51:21.315393+00:00",
           "inventoryAudit": {
             "lastVerifiedAt": "2026-11-04T11:33:36.110Z",
-            "ageMinutes": 47442.2,
+            "ageMinutes": 50476.2,
             "overdue": true,
             "state": "overdue",
             "maxAgeMinutes": 120
@@ -625,29 +631,29 @@
             "method": "browser_bulk",
             "approximate": false
           },
-          "latestMetricAt": "2026-12-07T10:01:06.118093+00:00",
+          "latestMetricAt": "2026-12-09T12:54:00.331464+00:00",
           "access": "public_cloud"
         },
         "youtube": {
           "name": "YouTube",
           "status": "partial",
-          "metricsUpdated": 0,
+          "metricsUpdated": 3,
           "metricsKnown": 7,
-          "viewsUpdated": 0,
+          "viewsUpdated": 1,
           "postsKnown": 1,
           "viewsKnown": 1,
           "metricCoverage": {
             "comments": {
               "known": 1,
-              "updated": 0,
+              "updated": 1,
               "missing": 0,
-              "oldestAt": "2026-12-07T01:54:57.702210+00:00"
+              "oldestAt": "2026-12-09T12:51:32.297878+00:00"
             },
             "likes": {
               "known": 1,
-              "updated": 0,
+              "updated": 1,
               "missing": 0,
-              "oldestAt": "2026-12-07T01:54:57.605068+00:00"
+              "oldestAt": "2026-12-09T12:51:32.089014+00:00"
             },
             "publicGridViews": {
               "known": 1,
@@ -663,18 +669,18 @@
             },
             "views": {
               "known": 1,
-              "updated": 0,
+              "updated": 1,
               "missing": 0,
-              "oldestAt": "2026-12-07T10:01:06.684484+00:00"
+              "oldestAt": "2026-12-09T12:54:00.932536+00:00"
             }
           },
-          "oldestViewAt": "2026-12-07T10:01:06.684484+00:00",
+          "oldestViewAt": "2026-12-09T12:54:00.932536+00:00",
           "inventoryStatus": "checked",
           "inventoryComplete": true,
-          "inventoryCheckedAt": "2026-12-07T10:01:06.522666+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:54:00.833204+00:00",
           "inventoryAudit": {
-            "lastVerifiedAt": "2026-12-07T10:01:06.522666+00:00",
-            "ageMinutes": 14.7,
+            "lastVerifiedAt": "2026-12-09T12:54:00.833204+00:00",
+            "ageMinutes": 0.0,
             "overdue": false,
             "state": "current",
             "maxAgeMinutes": 120
@@ -687,11 +693,11 @@
             "approximate": false,
             "displayValue": "1"
           },
-          "latestMetricAt": "2026-12-07T10:01:06.684484+00:00",
+          "latestMetricAt": "2026-12-09T12:54:00.932536+00:00",
           "access": "public_cloud"
         }
       },
-      "metricsUpdated": 2
+      "metricsUpdated": 11
     },
     "dont-get-traced": {
       "status": "completed_with_gaps",
@@ -985,28 +991,28 @@
     },
     "dumb-luck": {
       "status": "completed_with_gaps",
-      "checkedAt": "2026-12-09T12:02:35.959393+00:00",
+      "checkedAt": "2026-12-09T12:54:46.437811+00:00",
       "platforms": {
         "instagram": {
           "name": "Instagram",
           "status": "partial",
-          "metricsUpdated": 13,
+          "metricsUpdated": 25,
           "metricsKnown": 41,
-          "viewsUpdated": 12,
+          "viewsUpdated": 0,
           "postsKnown": 12,
           "viewsKnown": 12,
           "metricCoverage": {
             "comments": {
               "known": 12,
-              "updated": 0,
+              "updated": 12,
               "missing": 0,
-              "oldestAt": "2026-12-09T11:50:11.073381+00:00"
+              "oldestAt": "2026-12-09T12:54:26.213548+00:00"
             },
             "likes": {
               "known": 12,
-              "updated": 0,
+              "updated": 12,
               "missing": 0,
-              "oldestAt": "2026-12-09T11:50:11.073369+00:00"
+              "oldestAt": "2026-12-09T12:54:26.213535+00:00"
             },
             "reposts": {
               "known": 1,
@@ -1022,7 +1028,7 @@
             },
             "views": {
               "known": 12,
-              "updated": 12,
+              "updated": 0,
               "missing": 0,
               "oldestAt": "2026-12-09T11:58:52.421Z"
             }
@@ -1030,10 +1036,10 @@
           "oldestViewAt": "2026-12-09T11:58:52.421Z",
           "inventoryStatus": "session_required",
           "inventoryComplete": false,
-          "inventoryCheckedAt": "2026-12-09T11:47:57.538489+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:51:21.315393+00:00",
           "inventoryAudit": {
             "lastVerifiedAt": "2026-11-23T08:15:34.594Z",
-            "ageMinutes": 23262.3,
+            "ageMinutes": 23314.3,
             "overdue": true,
             "state": "overdue",
             "maxAgeMinutes": 120
@@ -1044,7 +1050,7 @@
             "source": "https://www.instagram.com/duumb_luck/",
             "method": "browser_bulk"
           },
-          "latestMetricAt": "2026-12-09T11:58:52.421Z",
+          "latestMetricAt": "2026-12-09T12:54:39.520358+00:00",
           "access": "authorization_required"
         },
         "tiktok": {
@@ -1110,23 +1116,23 @@
         "youtube": {
           "name": "YouTube",
           "status": "partial",
-          "metricsUpdated": 0,
+          "metricsUpdated": 20,
           "metricsKnown": 35,
-          "viewsUpdated": 0,
+          "viewsUpdated": 10,
           "postsKnown": 10,
           "viewsKnown": 10,
           "metricCoverage": {
             "comments": {
               "known": 3,
-              "updated": 0,
+              "updated": 1,
               "missing": 7,
               "oldestAt": "2026-10-28T14:35:06Z"
             },
             "likes": {
               "known": 10,
-              "updated": 0,
+              "updated": 9,
               "missing": 0,
-              "oldestAt": "2026-12-08T20:59:11.804877+00:00"
+              "oldestAt": "2026-12-09T11:48:11.648074+00:00"
             },
             "publicGridViews": {
               "known": 10,
@@ -1142,18 +1148,18 @@
             },
             "views": {
               "known": 10,
-              "updated": 0,
+              "updated": 10,
               "missing": 0,
-              "oldestAt": "2026-12-09T11:50:09.518770+00:00"
+              "oldestAt": "2026-12-09T12:54:25.011458+00:00"
             }
           },
-          "oldestViewAt": "2026-12-09T11:50:09.518770+00:00",
+          "oldestViewAt": "2026-12-09T12:54:25.011458+00:00",
           "inventoryStatus": "checked",
           "inventoryComplete": true,
-          "inventoryCheckedAt": "2026-12-09T11:50:09.394317+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:54:24.883223+00:00",
           "inventoryAudit": {
-            "lastVerifiedAt": "2026-12-09T11:50:09.394317+00:00",
-            "ageMinutes": 7.7,
+            "lastVerifiedAt": "2026-12-09T12:54:24.883223+00:00",
+            "ageMinutes": 0.0,
             "overdue": false,
             "state": "current",
             "maxAgeMinutes": 120
@@ -1166,36 +1172,36 @@
             "approximate": false,
             "displayValue": "10"
           },
-          "latestMetricAt": "2026-12-09T11:50:31.910884+00:00",
+          "latestMetricAt": "2026-12-09T12:54:48.704391+00:00",
           "access": "public_cloud"
         }
       },
-      "metricsUpdated": 13
+      "metricsUpdated": 45
     },
     "no-code-kevin": {
       "status": "completed_with_gaps",
-      "checkedAt": "2026-12-09T12:02:35.959393+00:00",
+      "checkedAt": "2026-12-09T12:54:46.437811+00:00",
       "platforms": {
         "instagram": {
           "name": "Instagram",
           "status": "partial",
-          "metricsUpdated": 13,
-          "metricsKnown": 125,
-          "viewsUpdated": 12,
+          "metricsUpdated": 70,
+          "metricsKnown": 127,
+          "viewsUpdated": 13,
           "postsKnown": 28,
           "viewsKnown": 28,
           "metricCoverage": {
             "comments": {
-              "known": 27,
-              "updated": 0,
-              "missing": 1,
-              "oldestAt": "2026-12-09T11:50:37.617525+00:00"
+              "known": 28,
+              "updated": 28,
+              "missing": 0,
+              "oldestAt": "2026-12-09T12:54:55.767649+00:00"
             },
             "likes": {
-              "known": 27,
-              "updated": 0,
-              "missing": 1,
-              "oldestAt": "2026-12-09T11:50:37.617515+00:00"
+              "known": 28,
+              "updated": 28,
+              "missing": 0,
+              "oldestAt": "2026-12-09T12:54:55.767637+00:00"
             },
             "reposts": {
               "known": 20,
@@ -1211,7 +1217,7 @@
             },
             "views": {
               "known": 28,
-              "updated": 12,
+              "updated": 13,
               "missing": 0,
               "oldestAt": "2026-11-23T08:15:34.534Z"
             }
@@ -1219,10 +1225,10 @@
           "oldestViewAt": "2026-11-23T08:15:34.534Z",
           "inventoryStatus": "session_required",
           "inventoryComplete": false,
-          "inventoryCheckedAt": "2026-12-09T11:47:57.538489+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:51:21.315393+00:00",
           "inventoryAudit": {
             "lastVerifiedAt": "2026-11-23T08:15:34.594Z",
-            "ageMinutes": 23262.3,
+            "ageMinutes": 23314.3,
             "overdue": true,
             "state": "overdue",
             "maxAgeMinutes": 120
@@ -1233,109 +1239,109 @@
             "source": "https://www.instagram.com/nocode_kevin/",
             "method": "browser_bulk"
           },
-          "latestMetricAt": "2026-12-09T11:58:53.026Z",
+          "latestMetricAt": "2026-12-09T12:55:29.649753+00:00",
           "access": "authorization_required"
         },
         "tiktok": {
           "name": "TikTok",
           "status": "partial",
-          "metricsUpdated": 0,
-          "metricsKnown": 148,
-          "viewsUpdated": 0,
-          "postsKnown": 26,
-          "viewsKnown": 26,
+          "metricsUpdated": 131,
+          "metricsKnown": 154,
+          "viewsUpdated": 27,
+          "postsKnown": 27,
+          "viewsKnown": 27,
           "metricCoverage": {
             "comments": {
-              "known": 26,
-              "updated": 0,
+              "known": 27,
+              "updated": 25,
               "missing": 0,
               "oldestAt": "2026-11-16T09:56:46.687224+00:00"
             },
             "likes": {
-              "known": 26,
-              "updated": 0,
+              "known": 27,
+              "updated": 25,
               "missing": 0,
               "oldestAt": "2026-11-16T09:56:46.687220+00:00"
             },
             "publicGridViews": {
               "known": 12,
               "updated": 0,
-              "missing": 14,
+              "missing": 15,
               "oldestAt": "2026-11-04T11:24:59.673Z"
             },
             "reposts": {
-              "known": 1,
-              "updated": 0,
+              "known": 2,
+              "updated": 1,
               "missing": 25,
               "oldestAt": "2026-11-03T13:49:53.281644+00:00"
             },
             "saves": {
-              "known": 26,
-              "updated": 0,
+              "known": 27,
+              "updated": 25,
               "missing": 0,
               "oldestAt": "2026-11-16T09:56:46.687231+00:00"
             },
             "shares": {
-              "known": 26,
-              "updated": 0,
+              "known": 27,
+              "updated": 25,
               "missing": 0,
               "oldestAt": "2026-11-16T09:56:46.687228+00:00"
             },
             "views": {
-              "known": 26,
-              "updated": 0,
+              "known": 27,
+              "updated": 27,
               "missing": 0,
-              "oldestAt": "2026-11-23T08:14:31.716Z"
+              "oldestAt": "2026-12-09T12:51:25.500879+00:00"
             }
           },
-          "oldestViewAt": "2026-11-23T08:14:31.716Z",
+          "oldestViewAt": "2026-12-09T12:51:25.500879+00:00",
           "inventoryStatus": "partial",
           "inventoryComplete": false,
-          "inventoryCheckedAt": "2026-12-09T11:47:57.538489+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:51:21.315393+00:00",
           "inventoryAudit": {
             "lastVerifiedAt": "2026-11-10T10:37:04.175Z",
-            "ageMinutes": 41840.8,
+            "ageMinutes": 41892.8,
             "overdue": true,
             "state": "overdue",
             "maxAgeMinutes": 120
           },
           "reportedPostCount": {
             "value": 29,
-            "at": "2026-12-09T11:51:09.747554+00:00",
+            "at": "2026-12-09T12:55:31.760046+00:00",
             "source": "https://www.tiktok.com/@nocodekevin",
             "approximate": false,
-            "collectionCycleAt": "2026-12-09T11:47:57.538489+00:00"
+            "collectionCycleAt": "2026-12-09T12:51:21.315393+00:00"
           },
-          "latestMetricAt": "2026-12-09T11:51:55.724662+00:00",
+          "latestMetricAt": "2026-12-09T12:56:43.012890+00:00",
           "access": "public_cloud"
         }
       },
-      "metricsUpdated": 13
+      "metricsUpdated": 201
     },
     "barely-shipped": {
       "status": "completed_with_gaps",
-      "checkedAt": "2026-12-09T12:02:35.959393+00:00",
+      "checkedAt": "2026-12-09T12:54:46.437811+00:00",
       "platforms": {
         "instagram": {
           "name": "Instagram",
           "status": "partial",
-          "metricsUpdated": 9,
+          "metricsUpdated": 17,
           "metricsKnown": 32,
-          "viewsUpdated": 8,
+          "viewsUpdated": 0,
           "postsKnown": 8,
           "viewsKnown": 8,
           "metricCoverage": {
             "comments": {
               "known": 8,
-              "updated": 0,
+              "updated": 8,
               "missing": 0,
-              "oldestAt": "2026-12-09T11:51:57.782170+00:00"
+              "oldestAt": "2026-12-09T12:56:44.920941+00:00"
             },
             "likes": {
               "known": 8,
-              "updated": 0,
+              "updated": 8,
               "missing": 0,
-              "oldestAt": "2026-12-09T11:51:57.782160+00:00"
+              "oldestAt": "2026-12-09T12:56:44.920931+00:00"
             },
             "reposts": {
               "known": 4,
@@ -1351,7 +1357,7 @@
             },
             "views": {
               "known": 8,
-              "updated": 8,
+              "updated": 0,
               "missing": 0,
               "oldestAt": "2026-12-09T11:58:57.074Z"
             }
@@ -1359,10 +1365,10 @@
           "oldestViewAt": "2026-12-09T11:58:57.074Z",
           "inventoryStatus": "session_required",
           "inventoryComplete": false,
-          "inventoryCheckedAt": "2026-12-09T11:47:57.538489+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:51:21.315393+00:00",
           "inventoryAudit": {
             "lastVerifiedAt": "2026-11-23T08:15:34.594Z",
-            "ageMinutes": 23262.3,
+            "ageMinutes": 23314.3,
             "overdue": true,
             "state": "overdue",
             "maxAgeMinutes": 120
@@ -1373,27 +1379,27 @@
             "source": "https://www.instagram.com/bareelyshipped/",
             "method": "browser_bulk"
           },
-          "latestMetricAt": "2026-12-09T11:58:57.074Z",
+          "latestMetricAt": "2026-12-09T12:56:53.214449+00:00",
           "access": "authorization_required"
         },
         "tiktok": {
           "name": "TikTok",
           "status": "partial",
-          "metricsUpdated": 0,
+          "metricsUpdated": 53,
           "metricsKnown": 86,
-          "viewsUpdated": 0,
+          "viewsUpdated": 10,
           "postsKnown": 15,
           "viewsKnown": 15,
           "metricCoverage": {
             "comments": {
               "known": 15,
-              "updated": 0,
+              "updated": 10,
               "missing": 0,
               "oldestAt": "2026-11-17T11:32:48.929984+00:00"
             },
             "likes": {
               "known": 15,
-              "updated": 0,
+              "updated": 10,
               "missing": 0,
               "oldestAt": "2026-11-17T11:32:48.929978+00:00"
             },
@@ -1411,19 +1417,19 @@
             },
             "saves": {
               "known": 15,
-              "updated": 0,
+              "updated": 10,
               "missing": 0,
               "oldestAt": "2026-11-17T11:32:48.929992+00:00"
             },
             "shares": {
               "known": 15,
-              "updated": 0,
+              "updated": 10,
               "missing": 0,
               "oldestAt": "2026-11-17T11:32:48.929988+00:00"
             },
             "views": {
               "known": 15,
-              "updated": 0,
+              "updated": 10,
               "missing": 0,
               "oldestAt": "2026-11-17T11:32:48.929957+00:00"
             }
@@ -1431,26 +1437,26 @@
           "oldestViewAt": "2026-11-17T11:32:48.929957+00:00",
           "inventoryStatus": "partial",
           "inventoryComplete": false,
-          "inventoryCheckedAt": "2026-12-09T11:47:57.538489+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:51:21.315393+00:00",
           "inventoryAudit": {
             "lastVerifiedAt": "2026-11-10T10:35:49.514Z",
-            "ageMinutes": 41842.0,
+            "ageMinutes": 41894.0,
             "overdue": true,
             "state": "overdue",
             "maxAgeMinutes": 120
           },
           "reportedPostCount": {
             "value": 10,
-            "at": "2026-12-09T11:52:05.981921+00:00",
+            "at": "2026-12-09T12:56:55.254037+00:00",
             "source": "https://www.tiktok.com/@barelyshipped",
             "approximate": false,
-            "collectionCycleAt": "2026-12-09T11:47:57.538489+00:00"
+            "collectionCycleAt": "2026-12-09T12:51:21.315393+00:00"
           },
-          "latestMetricAt": "2026-12-09T11:52:32.203336+00:00",
+          "latestMetricAt": "2026-12-09T12:57:38.337923+00:00",
           "access": "public_cloud"
         }
       },
-      "metricsUpdated": 9
+      "metricsUpdated": 70
     },
     "click-theory": {
       "status": "completed_with_gaps",
@@ -1583,28 +1589,28 @@
     },
     "thug-coded": {
       "status": "completed_with_gaps",
-      "checkedAt": "2026-12-09T12:02:35.959393+00:00",
+      "checkedAt": "2026-12-09T12:54:46.437811+00:00",
       "platforms": {
         "instagram": {
           "name": "Instagram",
           "status": "partial",
-          "metricsUpdated": 13,
+          "metricsUpdated": 56,
           "metricsKnown": 86,
-          "viewsUpdated": 12,
+          "viewsUpdated": 5,
           "postsKnown": 25,
           "viewsKnown": 25,
           "metricCoverage": {
             "comments": {
               "known": 25,
-              "updated": 0,
+              "updated": 25,
               "missing": 0,
-              "oldestAt": "2026-12-09T11:52:42.556814+00:00"
+              "oldestAt": "2026-12-09T12:57:46.943694+00:00"
             },
             "likes": {
               "known": 25,
-              "updated": 0,
+              "updated": 25,
               "missing": 0,
-              "oldestAt": "2026-12-09T11:52:42.556804+00:00"
+              "oldestAt": "2026-12-09T12:57:46.943682+00:00"
             },
             "reposts": {
               "known": 3,
@@ -1620,7 +1626,7 @@
             },
             "views": {
               "known": 25,
-              "updated": 12,
+              "updated": 5,
               "missing": 0,
               "oldestAt": "2026-11-23T08:15:34.578Z"
             }
@@ -1628,10 +1634,10 @@
           "oldestViewAt": "2026-11-23T08:15:34.578Z",
           "inventoryStatus": "session_required",
           "inventoryComplete": false,
-          "inventoryCheckedAt": "2026-12-09T11:47:57.538489+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:51:21.315393+00:00",
           "inventoryAudit": {
             "lastVerifiedAt": "2026-11-23T08:15:34.594Z",
-            "ageMinutes": 23262.3,
+            "ageMinutes": 23314.3,
             "overdue": true,
             "state": "overdue",
             "maxAgeMinutes": 120
@@ -1642,34 +1648,34 @@
             "source": "https://www.instagram.com/hoood_dev/",
             "method": "browser_bulk"
           },
-          "latestMetricAt": "2026-12-09T11:59:00.419Z",
+          "latestMetricAt": "2026-12-09T12:58:13.579798+00:00",
           "access": "authorization_required"
         }
       },
-      "metricsUpdated": 13
+      "metricsUpdated": 56
     },
     "lumo-wins": {
       "status": "completed_with_gaps",
-      "checkedAt": "2026-12-09T12:48:39.728Z",
+      "checkedAt": "2026-12-09T12:54:46.437811+00:00",
       "platforms": {
         "instagram": {
           "name": "Instagram",
           "status": "partial",
-          "metricsUpdated": 23,
+          "metricsUpdated": 44,
           "metricsKnown": 89,
-          "viewsUpdated": 22,
+          "viewsUpdated": 0,
           "postsKnown": 26,
           "viewsKnown": 26,
           "metricCoverage": {
             "comments": {
               "known": 26,
-              "updated": 0,
+              "updated": 22,
               "missing": 0,
               "oldestAt": "2026-11-21T00:41:56.479028+00:00"
             },
             "likes": {
               "known": 26,
-              "updated": 0,
+              "updated": 22,
               "missing": 0,
               "oldestAt": "2026-11-21T00:41:56.479014+00:00"
             },
@@ -1687,7 +1693,7 @@
             },
             "views": {
               "known": 26,
-              "updated": 22,
+              "updated": 0,
               "missing": 0,
               "oldestAt": "2026-11-20T11:14:12.431Z"
             }
@@ -1695,10 +1701,10 @@
           "oldestViewAt": "2026-11-20T11:14:12.431Z",
           "inventoryStatus": "session_required",
           "inventoryComplete": false,
-          "inventoryCheckedAt": "2026-12-09T12:36:34.490164+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:51:21.315393+00:00",
           "inventoryAudit": {
             "lastVerifiedAt": "2026-11-23T08:15:34.594Z",
-            "ageMinutes": 23313.1,
+            "ageMinutes": 23314.3,
             "overdue": true,
             "state": "overdue",
             "maxAgeMinutes": 120
@@ -1709,53 +1715,53 @@
             "source": "https://www.instagram.com/lumo.wins/",
             "method": "browser_bulk"
           },
-          "latestMetricAt": "2026-12-09T12:48:39.728Z",
+          "latestMetricAt": "2026-12-09T12:58:44.641190+00:00",
           "access": "authorization_required"
         },
         "tiktok": {
           "name": "TikTok",
           "status": "partial",
-          "metricsUpdated": 0,
+          "metricsUpdated": 93,
           "metricsKnown": 95,
-          "viewsUpdated": 0,
+          "viewsUpdated": 18,
           "postsKnown": 18,
           "viewsKnown": 18,
           "metricCoverage": {
             "comments": {
               "known": 18,
-              "updated": 0,
+              "updated": 18,
               "missing": 0,
-              "oldestAt": "2026-12-09T12:42:12.279782+00:00"
+              "oldestAt": "2026-12-09T12:58:50.598164+00:00"
             },
             "likes": {
               "known": 18,
-              "updated": 0,
+              "updated": 18,
               "missing": 0,
-              "oldestAt": "2026-12-09T12:42:12.279777+00:00"
+              "oldestAt": "2026-12-09T12:58:50.598160+00:00"
             },
             "saves": {
               "known": 18,
-              "updated": 0,
+              "updated": 18,
               "missing": 0,
-              "oldestAt": "2026-12-09T12:42:12.279789+00:00"
+              "oldestAt": "2026-12-09T12:58:50.598170+00:00"
             },
             "shares": {
               "known": 18,
-              "updated": 0,
+              "updated": 18,
               "missing": 0,
-              "oldestAt": "2026-12-09T12:42:12.279786+00:00"
+              "oldestAt": "2026-12-09T12:58:50.598167+00:00"
             },
             "views": {
               "known": 18,
-              "updated": 0,
+              "updated": 18,
               "missing": 0,
-              "oldestAt": "2026-12-09T12:42:12.279747+00:00"
+              "oldestAt": "2026-12-09T12:58:50.598137+00:00"
             }
           },
-          "oldestViewAt": "2026-12-09T12:42:12.279747+00:00",
+          "oldestViewAt": "2026-12-09T12:58:50.598137+00:00",
           "inventoryStatus": "partial",
           "inventoryComplete": false,
-          "inventoryCheckedAt": "2026-12-09T12:36:34.490164+00:00",
+          "inventoryCheckedAt": "2026-12-09T12:51:21.315393+00:00",
           "inventoryAudit": {
             "lastVerifiedAt": null,
             "ageMinutes": null,
@@ -1765,16 +1771,16 @@
           },
           "reportedPostCount": {
             "value": 18,
-            "at": "2026-12-09T12:42:11.873887+00:00",
+            "at": "2026-12-09T12:58:47.519088+00:00",
             "source": "https://www.tiktok.com/@lumo.wins",
             "approximate": false,
-            "collectionCycleAt": "2026-12-09T12:36:34.490164+00:00"
+            "collectionCycleAt": "2026-12-09T12:51:21.315393+00:00"
           },
-          "latestMetricAt": "2026-12-09T12:42:22.259512+00:00",
+          "latestMetricAt": "2026-12-09T12:59:38.662036+00:00",
           "access": "public_cloud"
         }
       },
-      "metricsUpdated": 23
+      "metricsUpdated": 137
     }
   }
 }

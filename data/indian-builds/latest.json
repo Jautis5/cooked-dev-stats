@@ -6,8 +6,8 @@
   },
   "sheetUrl": "https://docs.google.com/spreadsheets/d/1sT8AqlGMMqnJUCcA697DaVcLvRqsJhCT4xMIdl52WYY/edit#gid=785807837",
   "sourceUrl": "https://github.com/Jautis5/cooked-dev-stats",
-  "generatedAt": "2026-12-09T12:51:21.315393+00:00",
-  "lastAttemptAt": "2026-12-09T12:51:21.315393+00:00",
+  "generatedAt": "2026-12-09T12:52:05.312Z",
+  "lastAttemptAt": "2026-12-09T12:52:05.312Z",
   "schedule": {
     "provider": "GitHub Actions",
     "intervalMinutes": 15,
@@ -354,15 +354,14 @@
               "extractorVersion": "2026.10.26"
             },
             "publicGridViews": {
-              "value": 467,
-              "at": "2026-12-09T12:51:13.558792+00:00",
-              "source": "https://www.facebook.com/reel/2392321408243345",
-              "method": "cloud_browser_facebook_grid",
               "approximate": false,
+              "at": "2026-12-09T12:52:05.312Z",
               "definition": "Facebook public Reels grid view counter; distinct from Content Library Views and facebookPublicVideoViews",
-              "evidenceUrl": "https://www.facebook.com/profile.php?id=61594164374065&sk=reels_tab",
               "displayValue": "467",
-              "collectionRunKey": "48305189036:1"
+              "evidenceUrl": "https://www.facebook.com/profile.php?id=61594164374065&sk=reels_tab",
+              "method": "browser_bulk",
+              "source": "https://www.facebook.com/reel/2392321408243345",
+              "value": 467
             },
             "reactions": {
               "value": 1,
@@ -429,12 +428,13 @@
               "displayValue": "0"
             },
             "postViews": {
-              "value": 51,
-              "at": "2026-11-20T11:16:15.891Z",
-              "source": "https://x.com/IndiaanBuilds/status/2112922413596115454",
-              "method": "browser_bulk",
               "approximate": false,
-              "displayValue": "51"
+              "at": "2026-12-09T12:51:56.621682+00:00",
+              "displayValue": "52",
+              "evidenceUrl": "https://x.com/IndiaanBuilds/status/2112922413596115454",
+              "method": "public_visible_x_post",
+              "source": "https://x.com/IndiaanBuilds/status/2112922413596115454",
+              "value": 52
             }
           },
           "publicationVerifiedAt": "2026-10-22T21:34:23.190703+00:00",
@@ -842,13 +842,6 @@
     }
   ],
   "history": [
-    {
-      "at": "2026-11-05T18:05:50.331137+00:00",
-      "views": 11687,
-      "posts": 11,
-      "approximate": false,
-      "partial": false
-    },
     {
       "at": "2026-11-05T18:25:54.566114+00:00",
       "views": 11687,
@@ -15961,6 +15954,13 @@
       "posts": 11,
       "approximate": false,
       "partial": false
+    },
+    {
+      "at": "2026-12-09T12:52:05.312Z",
+      "views": 11836,
+      "posts": 11,
+      "approximate": false,
+      "partial": false
     }
   ],
   "tracking": {
@@ -15982,7 +15982,7 @@
     "summary": "Indian Summary"
   },
   "changes24h": {
-    "at": "2026-12-09T12:51:21.315393+00:00",
+    "at": "2026-12-09T12:52:05.312Z",
     "baselineAt": null,
     "views": null,
     "likes": null,
@@ -16051,8 +16051,6 @@
       "feedStatus": "unavailable",
       "newVideos": 0,
       "reportedPosts": 4,
-      "lastCompleteAt": "2026-11-10T10:36:08.735Z",
-      "lastCompletePostCount": 4,
       "revokedCompleteChecks": [
         {
           "at": "2026-11-03T15:24:43.937Z",
@@ -16060,7 +16058,9 @@
           "fallbackAt": "2026-11-03T13:39:48.715Z",
           "reason": "Historical full-list claim retracted: outer-document end/count did not independently prove the actual TikTok inner video-list terminal state."
         }
-      ]
+      ],
+      "lastCompleteAt": "2026-11-10T10:36:08.735Z",
+      "lastCompletePostCount": 4
     }
   },
   "identityCorrections": [
