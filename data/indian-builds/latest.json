@@ -6,8 +6,8 @@
   },
   "sheetUrl": "https://docs.google.com/spreadsheets/d/1sT8AqlGMMqnJUCcA697DaVcLvRqsJhCT4xMIdl52WYY/edit#gid=785807837",
   "sourceUrl": "https://github.com/Jautis5/cooked-dev-stats",
-  "generatedAt": "2026-12-17T05:51:34.552442+00:00",
-  "lastAttemptAt": "2026-12-17T05:51:34.552442+00:00",
+  "generatedAt": "2026-12-17T06:05:31.709812+00:00",
+  "lastAttemptAt": "2026-12-17T06:05:31.709812+00:00",
   "schedule": {
     "provider": "GitHub Actions",
     "intervalMinutes": 15,
@@ -21,7 +21,7 @@
       "expectedHandle": "indian_builds",
       "status": "unavailable",
       "message": "Public source unavailable; previous observations preserved.",
-      "lastAttemptAt": "2026-12-17T05:51:34.552442+00:00",
+      "lastAttemptAt": "2026-12-17T06:05:31.709812+00:00",
       "metrics": {
         "followers": {
           "value": 14,
@@ -64,7 +64,7 @@
       "expectedHandle": "indian_builds",
       "status": "unavailable",
       "message": "Public source unavailable; previous observations preserved.",
-      "lastAttemptAt": "2026-12-17T05:51:34.552442+00:00",
+      "lastAttemptAt": "2026-12-17T06:05:31.709812+00:00",
       "metrics": {
         "followers": {
           "value": 14,
@@ -166,8 +166,8 @@
           "displayValue": "0"
         }
       },
-      "lastAttemptAt": "2026-12-17T05:51:34.552442+00:00",
-      "lastSuccessAt": "2026-12-17T05:51:34.552442+00:00",
+      "lastAttemptAt": "2026-12-17T06:05:31.709812+00:00",
+      "lastSuccessAt": "2026-12-17T06:05:31.709812+00:00",
       "message": "Some public metrics refreshed; publication inventory remains incomplete."
     },
     {
@@ -179,10 +179,10 @@
       "metrics": {
         "followers": {
           "value": 0,
-          "at": "2026-12-17T05:53:14.031563+00:00",
+          "at": "2026-12-17T06:07:11.682858+00:00",
           "source": "https://x.com/IndiaanBuilds",
           "approximate": false,
-          "collectionCycleAt": "2026-12-17T05:51:34.552442+00:00",
+          "collectionCycleAt": "2026-12-17T06:05:31.709812+00:00",
           "method": "fxembed_public",
           "via": "https://api.fxtwitter.com/2/status/2112922413596115454",
           "upstreamObservedAt": null
@@ -210,8 +210,8 @@
           "displayValue": "3"
         }
       },
-      "lastAttemptAt": "2026-12-17T05:51:34.552442+00:00",
-      "lastSuccessAt": "2026-12-17T05:51:34.552442+00:00",
+      "lastAttemptAt": "2026-12-17T06:05:31.709812+00:00",
+      "lastSuccessAt": "2026-12-17T06:05:31.709812+00:00",
       "message": "Public video metrics updated; per-metric dates retained."
     },
     {
@@ -220,7 +220,7 @@
       "url": "https://www.youtube.com/channel/UCgHxdk2zTRXwsoCrICSwiRg",
       "expectedChannelId": "UCgHxdk2zTRXwsoCrICSwiRg",
       "handle": "IndianBuilds",
-      "status": "unavailable",
+      "status": "partial",
       "metrics": {
         "followers": {
           "value": 0,
@@ -246,9 +246,9 @@
           "approximate": false
         }
       },
-      "lastAttemptAt": "2026-12-17T05:51:34.552442+00:00",
-      "lastSuccessAt": "2026-12-17T05:35:40.185817+00:00",
-      "message": "Public source unavailable; previous observations preserved."
+      "lastAttemptAt": "2026-12-17T06:05:31.709812+00:00",
+      "lastSuccessAt": "2026-12-17T06:05:31.709812+00:00",
+      "message": "Public video metrics updated; per-metric dates retained."
     }
   ],
   "videos": [
@@ -267,10 +267,12 @@
           "metrics": {
             "views": {
               "value": 147,
-              "at": "2026-12-17T05:37:41.902328+00:00",
+              "at": "2026-12-17T06:07:12.569381+00:00",
               "source": "https://www.youtube.com/shorts/_wtrSJFWlJc",
               "approximate": false,
-              "collectionCycleAt": "2026-12-17T05:35:40.185817+00:00"
+              "collectionCycleAt": "2026-12-17T06:05:31.709812+00:00",
+              "method": "public_channel_feed",
+              "evidenceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCgHxdk2zTRXwsoCrICSwiRg"
             },
             "comments": {
               "value": 1,
@@ -344,7 +346,7 @@
             },
             "facebookPublicVideoViews": {
               "value": 117,
-              "at": "2026-12-17T05:56:46.845765+00:00",
+              "at": "2026-12-17T06:11:00.812405+00:00",
               "source": "https://www.facebook.com/reel/2392321408243345",
               "method": "yt_dlp_public_facebook",
               "approximate": false,
@@ -353,14 +355,14 @@
             },
             "publicGridViews": {
               "value": 467,
-              "at": "2026-12-17T05:51:27.351233+00:00",
+              "at": "2026-12-17T06:05:24.510483+00:00",
               "source": "https://www.facebook.com/reel/2392321408243345",
               "method": "cloud_browser_facebook_grid",
               "approximate": false,
               "definition": "Facebook public Reels grid view counter; distinct from Content Library Views and facebookPublicVideoViews",
               "evidenceUrl": "https://www.facebook.com/profile.php?id=61594164374065&sk=reels_tab",
               "displayValue": "467",
-              "collectionRunKey": "49986121519:1"
+              "collectionRunKey": "49988021492:1"
             },
             "reactions": {
               "value": 1,
@@ -380,40 +382,40 @@
           "metrics": {
             "likes": {
               "value": 0,
-              "at": "2026-12-17T05:53:14.258828+00:00",
+              "at": "2026-12-17T06:07:11.920900+00:00",
               "source": "https://x.com/IndiaanBuilds/status/2112922413596115454",
               "approximate": false,
-              "collectionCycleAt": "2026-12-17T05:51:34.552442+00:00",
+              "collectionCycleAt": "2026-12-17T06:05:31.709812+00:00",
               "method": "fxembed_public",
               "via": "https://api.fxtwitter.com/2/profile/id:2112484311718932480/media?count=100",
               "upstreamObservedAt": null
             },
             "comments": {
               "value": 0,
-              "at": "2026-12-17T05:53:14.258831+00:00",
+              "at": "2026-12-17T06:07:11.920903+00:00",
               "source": "https://x.com/IndiaanBuilds/status/2112922413596115454",
               "approximate": false,
-              "collectionCycleAt": "2026-12-17T05:51:34.552442+00:00",
+              "collectionCycleAt": "2026-12-17T06:05:31.709812+00:00",
               "method": "fxembed_public",
               "via": "https://api.fxtwitter.com/2/profile/id:2112484311718932480/media?count=100",
               "upstreamObservedAt": null
             },
             "views": {
               "value": 52,
-              "at": "2026-12-17T05:53:14.258817+00:00",
+              "at": "2026-12-17T06:07:11.920889+00:00",
               "source": "https://x.com/IndiaanBuilds/status/2112922413596115454",
               "approximate": false,
-              "collectionCycleAt": "2026-12-17T05:51:34.552442+00:00",
+              "collectionCycleAt": "2026-12-17T06:05:31.709812+00:00",
               "method": "fxembed_public",
               "via": "https://api.fxtwitter.com/2/profile/id:2112484311718932480/media?count=100",
               "upstreamObservedAt": null
             },
             "shares": {
               "value": 0,
-              "at": "2026-12-17T05:53:14.258834+00:00",
+              "at": "2026-12-17T06:07:11.920906+00:00",
               "source": "https://x.com/IndiaanBuilds/status/2112922413596115454",
               "approximate": false,
-              "collectionCycleAt": "2026-12-17T05:51:34.552442+00:00",
+              "collectionCycleAt": "2026-12-17T06:05:31.709812+00:00",
               "method": "fxembed_public",
               "via": "https://api.fxtwitter.com/2/profile/id:2112484311718932480/media?count=100",
               "upstreamObservedAt": null
@@ -841,20 +843,6 @@
     }
   ],
   "history": [
-    {
-      "at": "2026-11-19T08:56:00.339204+00:00",
-      "views": 11828,
-      "posts": 11,
-      "approximate": false,
-      "partial": false
-    },
-    {
-      "at": "2026-11-19T09:12:05.868420+00:00",
-      "views": 11828,
-      "posts": 11,
-      "approximate": false,
-      "partial": false
-    },
     {
       "at": "2026-11-19T09:30:11.182651+00:00",
       "views": 11828,
@@ -15960,6 +15948,20 @@
       "posts": 11,
       "approximate": false,
       "partial": false
+    },
+    {
+      "at": "2026-12-17T06:05:24.510483+00:00",
+      "views": 11836,
+      "posts": 11,
+      "approximate": false,
+      "partial": false
+    },
+    {
+      "at": "2026-12-17T06:05:31.709812+00:00",
+      "views": 11836,
+      "posts": 11,
+      "approximate": false,
+      "partial": false
     }
   ],
   "tracking": {
@@ -15981,29 +15983,29 @@
     "summary": "Indian Summary"
   },
   "changes24h": {
-    "at": "2026-12-17T05:51:34.552442+00:00",
-    "baselineAt": "2026-12-16T05:30:15.835671+00:00",
+    "at": "2026-12-17T06:05:31.709812+00:00",
+    "baselineAt": "2026-12-16T06:16:34.120917+00:00",
     "views": null,
     "likes": null,
     "followers": null
   },
   "cloudCollection": {
-    "at": "2026-12-17T05:51:34.552442+00:00",
+    "at": "2026-12-17T06:05:31.709812+00:00",
     "method": "public_cloud",
     "metricsUpdated": {
       "instagram": 0,
       "tiktok": 0,
       "facebook": 2,
       "x": 5,
-      "youtube": 0
+      "youtube": 1
     },
-    "runUrl": "https://github.com/Jautis5/cooked-dev-stats/actions/runs/49986121519"
+    "runUrl": "https://github.com/Jautis5/cooked-dev-stats/actions/runs/49988021492"
   },
   "discovery": {
     "youtube": {
       "status": "checked",
       "method": "public_youtube_inventory",
-      "checkedAt": "2026-12-17T05:53:14.801057+00:00",
+      "checkedAt": "2026-12-17T06:07:12.381956+00:00",
       "source": "https://www.youtube.com/channel/UCgHxdk2zTRXwsoCrICSwiRg",
       "complete": true,
       "newVideos": 0,
@@ -16013,13 +16015,13 @@
         "shorts"
       ],
       "scope": "tracked_public_video_tabs",
-      "lastCompleteAt": "2026-12-17T05:53:14.801057+00:00",
+      "lastCompleteAt": "2026-12-17T06:07:12.381956+00:00",
       "lastCompletePostCount": 1,
-      "feedStatus": "unavailable"
+      "feedStatus": "checked"
     },
     "facebook": {
       "status": "session_required",
-      "checkedAt": "2026-12-17T05:51:34.552442+00:00",
+      "checkedAt": "2026-12-17T06:05:31.709812+00:00",
       "complete": false,
       "message": "New-publication discovery requires an authorized account list; a successful metrics check is not a complete list.",
       "lastCompleteAt": "2026-11-16T10:41:43.905Z"
@@ -16032,12 +16034,12 @@
       "pages": 2,
       "complete": false,
       "message": "Third-party public timeline; upstream completeness and cache age are not guaranteed.",
-      "checkedAt": "2026-12-17T05:51:34.552442+00:00",
+      "checkedAt": "2026-12-17T06:05:31.709812+00:00",
       "lastCompleteAt": "2026-11-04T11:33:36.110Z"
     },
     "instagram": {
       "status": "session_required",
-      "checkedAt": "2026-12-17T05:51:34.552442+00:00",
+      "checkedAt": "2026-12-17T06:05:31.709812+00:00",
       "complete": false,
       "message": "New-publication discovery requires an authorized account list; a successful metrics check is not a complete list.",
       "lastCompleteAt": "2026-11-10T10:02:21.638Z"
@@ -16046,7 +16048,7 @@
       "status": "unavailable",
       "error": "HTTP Error 400: Bad Request",
       "complete": false,
-      "checkedAt": "2026-12-17T05:51:34.552442+00:00",
+      "checkedAt": "2026-12-17T06:05:31.709812+00:00",
       "feedStatus": "unavailable",
       "newVideos": 0,
       "reportedPosts": 4,
