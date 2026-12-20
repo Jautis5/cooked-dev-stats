@@ -4,8 +4,8 @@
   "brand": {
     "name": "NoCode Kevin"
   },
-  "generatedAt": "2026-12-20T12:52:39.413624+00:00",
-  "lastAttemptAt": "2026-12-20T12:52:39.413624+00:00",
+  "generatedAt": "2026-12-20T13:07:59.077141+00:00",
+  "lastAttemptAt": "2026-12-20T13:07:59.077141+00:00",
   "schedule": {
     "provider": "GitHub Actions",
     "intervalMinutes": 15,
@@ -18,8 +18,8 @@
       "handle": "nocode_kevin",
       "expectedHandle": "nocode_kevin",
       "url": "https://www.instagram.com/nocode_kevin/",
-      "status": "partial",
-      "message": "Public video metrics updated; per-metric dates retained.",
+      "status": "unavailable",
+      "message": "Public source unavailable; previous observations preserved.",
       "metrics": {
         "followers": {
           "approximate": false,
@@ -43,7 +43,7 @@
           "method": "browser_bulk"
         }
       },
-      "lastAttemptAt": "2026-12-20T12:52:39.413624+00:00",
+      "lastAttemptAt": "2026-12-20T13:07:59.077141+00:00",
       "lastSuccessAt": "2026-12-20T12:52:39.413624+00:00"
     },
     {
@@ -89,7 +89,7 @@
           "method": "browser_bulk"
         }
       },
-      "lastAttemptAt": "2026-12-20T12:52:39.413624+00:00",
+      "lastAttemptAt": "2026-12-20T13:07:59.077141+00:00",
       "lastSuccessAt": "2026-12-17T15:36:52.152602+00:00"
     }
   ],
@@ -3074,13 +3074,6 @@
     }
   ],
   "history": [
-    {
-      "at": "2026-11-14T14:53:16.749491+00:00",
-      "views": 160223,
-      "posts": 42,
-      "approximate": true,
-      "partial": false
-    },
     {
       "at": "2026-11-14T15:01:27.019439+00:00",
       "views": 160225,
@@ -18193,6 +18186,13 @@
       "posts": 55,
       "approximate": true,
       "partial": false
+    },
+    {
+      "at": "2026-12-20T13:07:59.077141+00:00",
+      "views": 220801,
+      "posts": 55,
+      "approximate": true,
+      "partial": false
     }
   ],
   "tracking": {
@@ -18202,16 +18202,16 @@
   "discovery": {
     "instagram": {
       "status": "session_required",
-      "checkedAt": "2026-12-20T12:52:39.413624+00:00",
+      "checkedAt": "2026-12-20T13:07:59.077141+00:00",
       "complete": false,
       "message": "New-publication discovery requires an authorized account list; a successful metrics check is not a complete list.",
       "lastCompleteAt": "2026-11-23T08:15:34.594Z"
     },
     "tiktok": {
       "status": "unavailable",
-      "error": "HTTP Error 429: Too Many Requests",
+      "error": "HTTP Error 400: Bad Request",
       "complete": false,
-      "checkedAt": "2026-12-20T12:52:39.413624+00:00",
+      "checkedAt": "2026-12-20T13:07:59.077141+00:00",
       "feedStatus": "unavailable",
       "newVideos": 0,
       "reportedPosts": 10,
@@ -18228,19 +18228,19 @@
     }
   },
   "changes24h": {
-    "at": "2026-12-20T12:52:39.413624+00:00",
-    "baselineAt": "2026-12-19T12:58:46.202660+00:00",
+    "at": "2026-12-20T13:07:59.077141+00:00",
+    "baselineAt": "2026-12-19T13:14:32.958860+00:00",
     "views": null,
     "likes": null,
     "followers": null
   },
   "cloudCollection": {
-    "at": "2026-12-20T12:52:39.413624+00:00",
+    "at": "2026-12-20T13:07:59.077141+00:00",
     "method": "public_cloud",
     "metricsUpdated": {
-      "instagram": 56,
+      "instagram": 0,
       "tiktok": 0
     },
-    "runUrl": "https://github.com/Jautis5/cooked-dev-stats/actions/runs/50626964267"
+    "runUrl": "https://github.com/Jautis5/cooked-dev-stats/actions/runs/50628505170"
   }
 }
